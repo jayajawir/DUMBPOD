@@ -2,18 +2,21 @@
 
 Panel Premiere: pilih satu folder podcast, timeline tersusun sendiri (kamera, audio bersih, marker alasan). Semua AI jalan di laptopmu, tanpa langganan dan tanpa internet sesudah dipasang.
 
-**[Unduh untuk Windows](../../releases/latest/download/DUMBPOD-Windows.zip)** · **[Unduh untuk Mac](../../releases/latest/download/DUMBPOD-Mac.zip)**
+**[Unduh untuk Windows](../../releases/latest/download/Pasang-DUMBPOD.exe)** · **[Unduh untuk Mac](../../releases/latest/download/DUMBPOD-Mac.zip)**
 
 ## Langkah singkat
 
-**Pasang (sekali saja)**
+**Pasang di Windows 10/11 (sekali saja)**
 
-| | Windows 10/11 | Mac (M1 ke atas) |
-|---|---|---|
-| 1 | Klik kanan file zip > **Extract All** | Klik dua kali file zip |
-| 2 | Tutup Premiere, lalu klik dua kali **PASANG.bat** | Tutup Premiere, lalu klik kanan **PASANG.command** > **Open** |
-| 3 | Kalau muncul "Windows protected your PC": **More info** > **Run anyway** | Kalau ditolak: System Settings > Privacy & Security > **Open Anyway** |
-| 4 | Tunggu sampai tulisan **SELESAI** | Tunggu sampai tulisan **SELESAI** |
+1. Tutup Premiere, lalu klik dua kali **Pasang-DUMBPOD.exe**.
+2. Kalau muncul "Windows protected your PC": **More info** > **Run anyway**. Ini muncul karena pemasangnya belum punya tanda tangan digital berbayar.
+3. Klik **Pasang**, tunggu sampai **Selesai**. ffmpeg dan semua AI ikut terpasang.
+
+**Pasang di Mac M1 ke atas (sekali saja)**
+
+1. Buka file zip, tutup Premiere, lalu klik kanan **PASANG.command** > **Open**.
+2. Kalau ditolak: System Settings > Privacy & Security > **Open Anyway**.
+3. Tunggu sampai tulisan **SELESAI**.
 
 Butuh internet sekali (sekitar 3 GB) dan ruang kosong 8 GB. Kalau terputus, buka lagi pemasangnya; yang sudah terunduh tidak diulang.
 
@@ -47,7 +50,8 @@ Belum didukung: semua orang dalam satu mic campuran, dan satu kamera yang rekama
 ## Catatan pemasangan
 - **Kecepatan di Windows:** kalau ada kartu NVIDIA (4 GB ke atas), pemasang otomatis memakainya (unduhan tambahan sekitar 1,3 GB). Tanpa itu AI jalan di prosesor: lebih lama, hasilnya setara.
 - **Folder di jaringan/NAS (Windows):** sambungkan dulu jadi huruf drive (klik kanan > Map network drive).
-- **Memperbarui:** unduh zip baru, buka pemasangnya lagi. **Mencopot (Windows):** buka `COPOT.bat`.
+- **Memperbarui:** unduh pemasang terbaru, buka lagi. **Mencopot (Windows):** buka pemasangnya, klik **Copot**.
+- **Kalau .exe diblokir antivirus:** unduh [versi zip](../../releases/latest/download/DUMBPOD-Windows.zip), Extract All, lalu buka `PASANG.bat`.
 - Pemasang menyalakan `PlayerDebugMode` Adobe supaya panel buatan sendiri (tanpa tanda tangan Adobe) boleh dibuka. Setelan ini berlaku untuk semua panel, jadi pasang panel lain hanya dari sumber yang dipercaya.
 
 | AI lokal | Tugas |
@@ -57,7 +61,7 @@ Belum didukung: semua orang dalam satu mic campuran, dan satu kamera yang rekama
 | MediaPipe Face Landmarker | mengenali orang: ukuran wajah dan gerak bibir dicocokkan dengan mic |
 
 ## Isi folder
-- `extension/`: panel. `mesin/`: otaknya (Python). `bekal/`: model wajah. `tes/`: tes otomatis, dijalankan GitHub di Windows tiap ada perubahan.
+- `extension/`: panel. `mesin/`: otaknya (Python). `bekal/`: model wajah. `pemasang/`: jendela pemasang Windows. `tes/`: tes otomatis, dijalankan GitHub di Windows tiap ada perubahan.
 - `mesin/dumbpod.py FOLDER [--gaya calm|serius|rame]`: jalan tanpa panel.
 - Urutan: `kenali` > `audio` > `dengar` > `rencana2` + `aturan2` (2 sisi) atau `rencana3` (tiap orang satu kamera) > `tulis`.
 - Aturan potong berasal dari skill putbal-edit. Koreksi baru: ubah di `aturan2.py` / `rencana3.py`, lalu buka pemasangnya lagi.
