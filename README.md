@@ -1,3 +1,5 @@
+![DUMBPOD: masukin satu folder, kelar](logo/spanduk.png)
+
 # DUMBPOD
 
 Panel Premiere: pilih satu folder podcast, timeline tersusun sendiri (kamera, audio bersih, marker alasan). Semua AI jalan di laptopmu, tanpa langganan dan tanpa internet sesudah dipasang.
