@@ -8,6 +8,8 @@ MODEL=[('whisper/config.json',W+'config.json',''),('whisper/preprocessor_config.
  ('ast/config.json',A+'config.json',''),('ast/preprocessor_config.json',A+'preprocessor_config.json',''),('ast/model.safetensors',A+'model.safetensors','ae0c1e2ad4e1381d851fa9bf298ba13ebc9c5a914cdee2dbe427a6583869924d')]
 NVIDIA=['nvidia-cublas-cu12==12.9.2.10','nvidia-cudnn-cu12==9.29.0.40']
 class Gagal(Exception): pass
+def lapor(a,r,t):
+    if os.environ.get('DUMBPOD_JENDELA'): print('@@lapor',a,r,t,flush=True)      # dibaca jendela pemasang
 def curl(url,ke,lanjut=True):
     if subprocess.run(['curl','-L','--fail','--retry','3',*(['-C','-'] if lanjut else []),'--progress-bar','-o',ke,url]).returncode: raise Gagal('unduhannya terputus. Cek internet, lalu buka PASANG.bat lagi. Yang sudah terunduh tidak diulang.')
 def sha(p):
@@ -27,7 +29,7 @@ def nvidia(DATA):
     except Exception: print('  Kartu NVIDIA tidak ada, AI jalan di prosesor (lebih lama, hasil sama)'); return
     if gb<3.9: print('  Kartu NVIDIA terlalu kecil, AI jalan di prosesor'); return
     if os.path.isdir(os.path.join(sys.prefix,'Lib','site-packages','nvidia','cudnn')): return
-    print('  Ada kartu NVIDIA. Mengunduh pemercepat, sekitar 1,3 GB')
+    lapor(25,10,'Mengunduh pemercepat NVIDIA'); print('  Ada kartu NVIDIA. Mengunduh pemercepat, sekitar 1,3 GB')
     if subprocess.run([os.path.join(DATA,'bin','uv.exe'),'pip','install','--python',sys.executable,*NVIDIA]).returncode: print('  Pemercepat gagal diunduh, dilewati. AI tetap jalan di prosesor.')
 def vcredist(DATA):
     d=os.path.join(os.environ.get('SystemRoot',r'C:\Windows'),'System32')
@@ -50,11 +52,14 @@ def utama():
     DATA=os.path.join(os.environ['LOCALAPPDATA'],'DUMBPOD'); os.makedirs(DATA,exist_ok=True); M=os.path.join(DATA,'model')
     kurang=any(not os.path.exists(os.path.join(M,f)) for f,_,_ in MODEL)
     if kurang and shutil.disk_usage(DATA).free<8e9: raise Gagal('ruang kosong di drive C kurang. Sediakan minimal 8 GB.')
-    print('\n 3/4 AI lokal, sekitar 2 GB, sekali saja'); vcredist(DATA); nvidia(DATA)
-    for f,u,s in MODEL: ambil(u,os.path.join(M,*f.split('/')),s)
+    print('\n 3/4 AI lokal, sekitar 2 GB, sekali saja'); lapor(25,5,'Memeriksa laptop'); vcredist(DATA); nvidia(DATA)
+    for f,u,s in MODEL:
+        if f.endswith('model.bin'): lapor(36,44,'Mengunduh telinga (transkrip), 1,6 GB')
+        if f.endswith('.safetensors'): lapor(80,10,'Mengunduh pendeteksi ketawa, 350 MB')
+        ambil(u,os.path.join(M,*f.split('/')),s)
     shutil.copy(os.path.join(SINI,'bekal','model','face_landmarker.task'),M); shutil.rmtree(os.path.join(DATA,'uv-cache'),ignore_errors=True)
-    print('\n 4/4 Memasang panel di Premiere'); panel(os.environ['APPDATA'])
-    print('\n Mengetes AI lokal, tunggu sebentar:')
+    lapor(90,2,'Memasang panel di Premiere'); print('\n 4/4 Memasang panel di Premiere'); panel(os.environ['APPDATA'])
+    lapor(92,8,'Mengetes semua AI'); print('\n Mengetes AI lokal, tunggu sebentar:',flush=True)
     if subprocess.run([sys.executable,'-W','ignore',os.path.join(SINI,'mesin','cek.py')]).returncode: raise Gagal('ada AI lokal yang tidak jalan, lihat tanda [GAGAL].')
     print('\n SELESAI. Tutup lalu buka lagi Premiere, kemudian Window > Extensions > DUMBPOD.\n')
 if __name__=='__main__':

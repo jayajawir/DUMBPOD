@@ -20,6 +20,7 @@ set "PYTHONPATH="
 if not exist "%DATA%\bin" mkdir "%DATA%\bin"
 
 echo  1/4 Menyiapkan alat pemasang
+if defined DUMBPOD_JENDELA echo @@lapor 0 3 Menyiapkan alat pemasang
 if exist "%UV%" goto adauv
 curl.exe -L --fail --retry 3 --progress-bar -o "%DATA%\bin\uv.zip" "https://files.pythonhosted.org/packages/bf/58/06a44d31faa6c149eb8ff52b5f8788a1a7ab49a99600d648c49c96d0f53d/uv-0.14.0-py3-none-win_amd64.whl"
 if errorlevel 1 goto internet
@@ -33,6 +34,7 @@ del "%DATA%\bin\uv.zip"
 :adauv
 
 echo  2/4 Mengunduh mesin, sekitar 500 MB, sekali saja
+if defined DUMBPOD_JENDELA echo @@lapor 3 22 Mengunduh mesin dan ffmpeg
 if exist "%DATA%\venv\Scripts\python.exe" goto adavenv
 "%UV%" venv --quiet --clear --managed-python --python 3.13 "%DATA%\venv"
 if errorlevel 1 goto internet
@@ -50,7 +52,7 @@ echo  File zip-nya belum dibuka. Klik kanan file zip DUMBPOD, pilih Extract All,
 echo  lalu buka PASANG.bat dari folder hasilnya.
 goto akhir
 :arm
-echo  DUMBPOD butuh laptop dengan prosesor Intel atau AMD.
+echo  BELUM BERHASIL: DUMBPOD butuh laptop dengan prosesor Intel atau AMD.
 goto akhir
 :rusak
 del "%DATA%\bin\uv.zip"

@@ -13,9 +13,20 @@ jobs:
       DUMBPOD_OTOMATIS: 1
     steps:
       - uses: actions/checkout@v4
-      - name: Pasang seperti pemakai (klik PASANG.bat)
+      - name: Rakit pemasang satu jendela
         shell: cmd
-        run: call PASANG.bat
+        run: call pemasang\rakit.bat
+      - uses: actions/upload-artifact@v4
+        with: { name: Pasang-DUMBPOD, path: hasil/Pasang-DUMBPOD.exe }
+      - name: Pasang lewat jendela seperti pemakai
+        shell: pwsh
+        run: |
+          $p = Start-Process hasil\Pasang-DUMBPOD.exe -ArgumentList '/otomatis', "$pwd\hasil\foto" -PassThru -Wait
+          Get-Content "$env:LOCALAPPDATA\DUMBPOD\pasang.txt" -Encoding utf8 | Select-Object -Last 60
+          exit $p.ExitCode
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: foto, path: hasil/foto }
       - name: Panel dan izin Adobe terpasang
         shell: cmd
         run: |
@@ -27,7 +38,7 @@ jobs:
       - name: Satu episode sampai jadi timeline
         shell: cmd
         run: '"%LOCALAPPDATA%\DUMBPOD\venv\Scripts\python.exe" -X utf8 tes\uji-lengkap.py "%RUNNER_TEMP%\tes" "%APPDATA%\Adobe\CEP\extensions\com.masjaya.dumbpod\mesin\dumbpod.py"'
-      - name: Pasang ulang di atas yang lama
+      - name: Pasang ulang di atas yang lama lewat PASANG.bat
         shell: cmd
         run: call PASANG.bat
       - name: Copot bersih
