@@ -1,0 +1,48 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>DUMBPOD</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;padding:18px;background:#121212;color:#f5f3ea;font:14px/1.5 -apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+section{flex:1;min-height:0;display:flex;flex-direction:column}
+h1.merek{font-size:30px;font-weight:900;letter-spacing:-1px;color:#ffd60a;margin:0}
+h1{font-size:19px;line-height:1.3;font-weight:650;margin:0 0 6px}p{margin:0 0 12px;color:#b5b1a2}
+button{font:inherit;color:inherit;border:0;border-radius:10px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.utama{background:#ffd60a;color:#151200;font-weight:650;padding:13px 16px;width:100%}.utama:hover{background:#ffe34d}
+.biasa{background:#2b2b2b;padding:10px 14px;width:100%;margin-top:8px}.biasa:hover{background:#3a3a3a}
+:focus-visible{outline:2px solid #fff0a0;outline-offset:2px}
+#taruh{flex:1;min-height:110px;max-height:260px;background:#1b1b1b;border:2px dashed #6b6020;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
+#taruh:hover,#taruh.masuk{border-color:#ffd60a;background:#24220f}#taruh b{font-size:17px}#taruh span{color:#b5b1a2;font-size:13px;margin-top:4px}
+#bar{height:10px;border-radius:9px;background:#2b2b2b;overflow:hidden;margin:6px 0 8px}#isi{height:100%;width:0;background:#ffd60a;border-radius:9px;transition:width .5s}
+.kecil{font-size:13px;color:#b5b1a2}#folder{overflow-wrap:anywhere}
+ul{list-style:none;padding:0;margin:0 0 14px;overflow:auto}li{padding:7px 0;border-top:1px solid #2b2b2b;font-size:13px;overflow-wrap:anywhere}li b{color:#ffe34d;font-variant-numeric:tabular-nums;margin-right:6px}
+.orang{margin:0 0 16px}.gb{display:flex;gap:8px;margin-top:8px}.gb button{flex:1;padding:0;background:#1b1b1b;border:3px solid transparent;overflow:hidden;min-width:0}.gb img{width:100%;display:block}.gb button[aria-pressed=true]{border-color:#ffd60a}
+.gaya{border:0;margin:0 0 14px;padding:0;min-width:0}.gaya legend{font-size:13px;color:#b5b1a2;margin-bottom:6px;padding:0}.gaya div{display:flex;gap:6px}.gaya label{flex:1;text-align:center;font-weight:650;background:#1b1b1b;border:2px solid transparent;border-radius:10px;padding:8px 4px;cursor:pointer}.gaya label:hover{background:#262626}.gaya label.pilih{border-color:#ffd60a;background:#24220f;color:#ffd60a}.gaya label:focus-within{outline:2px solid #fff0a0;outline-offset:2px}.gaya input{position:absolute;opacity:0}#artigaya{margin:7px 0 0;min-height:36px}
+.ruang{flex:1}.gulir{overflow:auto;flex:1;min-height:0}
+@media (prefers-reduced-motion:reduce){#isi{transition:none}}
+</style>
+<section id="siap">
+  <h1 class="merek">DUMBPOD</h1><p>Masukin satu folder, kelar. Nggak perlu mikir.</p>
+  <fieldset class="gaya"><legend>Gaya</legend><div>
+    <label><input type="radio" name="gaya" value="calm" checked data-arti="Kayak PutBal. Tenang, tapi sahut-sahutannya tetap hidup.">Calm</label>
+    <label><input type="radio" name="gaya" value="serius" data-arti="Kayak Endgame-nya Gita Wirjawan. Jarang pindah kamera, fokus ke isi.">Serius</label>
+    <label><input type="radio" name="gaya" value="rame" data-arti="Kayak podcast Deddy Corbuzier atau Vindes. Cepat pindah, reaksi ikut kelihatan.">Rame</label></div>
+    <p class="kecil" id="artigaya"></p>
+  </fieldset>
+  <button id="taruh"><b>Pilih folder podcast</b><span>Isinya video semua kamera dan rekaman mic, dari satu episode</span></button>
+</section>
+<section id="jalan" hidden>
+  <h1 id="lk" role="status">Mulai…</h1><div id="bar"><div id="isi"></div></div><p class="kecil" id="ket"></p><p class="kecil" id="folder"></p>
+  <div class="ruang"></div><p class="kecil">Boleh sambil ngedit yang lain. Jangan cabut hardisk atau tutup laptop.</p><button class="biasa" id="stop">Berhenti</button>
+</section>
+<section id="beres" hidden>
+  <h1>Sudah tersusun</h1><p id="ring"></p><p class="kecil" id="cekt"></p><ul id="cek"></ul>
+  <div class="ruang"></div><button class="utama" id="masuk">Masukkan ke timeline</button><button class="biasa" id="lagi">Coba gaya atau folder lain</button>
+</section>
+<section id="ragu" hidden>
+  <h1>Bantu sebentar, ini suara siapa?</h1><p>Putar suaranya, lalu klik orangnya.</p><div id="tq" class="gulir"></div><button class="utama" id="lanjut">Lanjut</button>
+</section>
+<section id="salah" hidden>
+  <h1 id="sj">Belum bisa disusun</h1><p id="st" role="alert"></p><div class="ruang"></div><button class="utama" id="ulang">Coba lagi</button><button class="biasa" id="ganti">Pilih folder lain</button><button class="biasa" id="log">Lihat catatan</button>
+</section>
+<script src="CSInterface.js"></script><script src="panel.js"></script></html>

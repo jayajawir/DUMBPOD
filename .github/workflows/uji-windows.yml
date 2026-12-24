@@ -1,0 +1,35 @@
+name: Uji pemasang
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      DUMBPOD_OTOMATIS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pasang seperti pemakai (klik PASANG.bat)
+        shell: cmd
+        run: call PASANG.bat
+      - name: Panel dan izin Adobe terpasang
+        shell: cmd
+        run: |
+          if not exist "%APPDATA%\Adobe\CEP\extensions\com.masjaya.dumbpod\client\panel.js" exit /b 1
+          reg query HKCU\Software\Adobe\CSXS.12 /v PlayerDebugMode || exit /b 1
+      - name: Panel bisa menyalakan, memantau, dan menghentikan mesin
+        shell: cmd
+        run: node tes\uji-panel.js
+      - name: Satu episode sampai jadi timeline
+        shell: cmd
+        run: '"%LOCALAPPDATA%\DUMBPOD\venv\Scripts\python.exe" -X utf8 tes\uji-lengkap.py "%RUNNER_TEMP%\tes" "%APPDATA%\Adobe\CEP\extensions\com.masjaya.dumbpod\mesin\dumbpod.py"'
+      - name: Pasang ulang di atas yang lama
+        shell: cmd
+        run: call PASANG.bat
+      - name: Copot bersih
+        shell: cmd
+        run: call COPOT.bat

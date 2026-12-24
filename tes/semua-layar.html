@@ -1,0 +1,889 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#555;display:grid;grid-template-columns:repeat(3,320px);gap:8px"><iframe style="width:320px;height:410px;border:0" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;id&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;DUMBPOD&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;padding:18px;background:#121212;color:#f5f3ea;font:14px/1.5 -apple-system,&quot;Segoe UI&quot;,sans-serif;display:flex;flex-direction:column}
+section{flex:1;min-height:0;display:flex;flex-direction:column}
+h1.merek{font-size:30px;font-weight:900;letter-spacing:-1px;color:#ffd60a;margin:0}
+h1{font-size:19px;line-height:1.3;font-weight:650;margin:0 0 6px}p{margin:0 0 12px;color:#b5b1a2}
+button{font:inherit;color:inherit;border:0;border-radius:10px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.utama{background:#ffd60a;color:#151200;font-weight:650;padding:13px 16px;width:100%}.utama:hover{background:#ffe34d}
+.biasa{background:#2b2b2b;padding:10px 14px;width:100%;margin-top:8px}.biasa:hover{background:#3a3a3a}
+:focus-visible{outline:2px solid #fff0a0;outline-offset:2px}
+#taruh{flex:1;min-height:110px;max-height:260px;background:#1b1b1b;border:2px dashed #6b6020;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
+#taruh:hover,#taruh.masuk{border-color:#ffd60a;background:#24220f}#taruh b{font-size:17px}#taruh span{color:#b5b1a2;font-size:13px;margin-top:4px}
+#bar{height:10px;border-radius:9px;background:#2b2b2b;overflow:hidden;margin:6px 0 8px}#isi{height:100%;width:0;background:#ffd60a;border-radius:9px;transition:width .5s}
+.kecil{font-size:13px;color:#b5b1a2}#folder{overflow-wrap:anywhere}
+ul{list-style:none;padding:0;margin:0 0 14px;overflow:auto}li{padding:7px 0;border-top:1px solid #2b2b2b;font-size:13px;overflow-wrap:anywhere}li b{color:#ffe34d;font-variant-numeric:tabular-nums;margin-right:6px}
+.orang{margin:0 0 16px}.gb{display:flex;gap:8px;margin-top:8px}.gb button{flex:1;padding:0;background:#1b1b1b;border:3px solid transparent;overflow:hidden;min-width:0}.gb img{width:100%;display:block}.gb button[aria-pressed=true]{border-color:#ffd60a}
+.gaya{border:0;margin:0 0 14px;padding:0;min-width:0}.gaya legend{font-size:13px;color:#b5b1a2;margin-bottom:6px;padding:0}.gaya div{display:flex;gap:6px}.gaya label{flex:1;text-align:center;font-weight:650;background:#1b1b1b;border:2px solid transparent;border-radius:10px;padding:8px 4px;cursor:pointer}.gaya label:hover{background:#262626}.gaya label.pilih{border-color:#ffd60a;background:#24220f;color:#ffd60a}.gaya label:focus-within{outline:2px solid #fff0a0;outline-offset:2px}.gaya input{position:absolute;opacity:0}#artigaya{margin:7px 0 0;min-height:36px}
+.ruang{flex:1}.gulir{overflow:auto;flex:1;min-height:0}
+@media (prefers-reduced-motion:reduce){#isi{transition:none}}
+&lt;/style&gt;
+&lt;section id=&quot;siap&quot;&gt;
+  &lt;h1 class=&quot;merek&quot;&gt;DUMBPOD&lt;/h1&gt;&lt;p&gt;Masukin satu folder, kelar. Nggak perlu mikir.&lt;/p&gt;
+  &lt;fieldset class=&quot;gaya&quot;&gt;&lt;legend&gt;Gaya&lt;/legend&gt;&lt;div&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;calm&quot; checked data-arti=&quot;Kayak PutBal. Tenang, tapi sahut-sahutannya tetap hidup.&quot;&gt;Calm&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;serius&quot; data-arti=&quot;Kayak Endgame-nya Gita Wirjawan. Jarang pindah kamera, fokus ke isi.&quot;&gt;Serius&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;rame&quot; data-arti=&quot;Kayak podcast Deddy Corbuzier atau Vindes. Cepat pindah, reaksi ikut kelihatan.&quot;&gt;Rame&lt;/label&gt;&lt;/div&gt;
+    &lt;p class=&quot;kecil&quot; id=&quot;artigaya&quot;&gt;&lt;/p&gt;
+  &lt;/fieldset&gt;
+  &lt;button id=&quot;taruh&quot;&gt;&lt;b&gt;Pilih folder podcast&lt;/b&gt;&lt;span&gt;Isinya video semua kamera dan rekaman mic, dari satu episode&lt;/span&gt;&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;jalan&quot; hidden&gt;
+  &lt;h1 id=&quot;lk&quot; role=&quot;status&quot;&gt;Mulai…&lt;/h1&gt;&lt;div id=&quot;bar&quot;&gt;&lt;div id=&quot;isi&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot; id=&quot;ket&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;folder&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot;&gt;Boleh sambil ngedit yang lain. Jangan cabut hardisk atau tutup laptop.&lt;/p&gt;&lt;button class=&quot;biasa&quot; id=&quot;stop&quot;&gt;Berhenti&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;beres&quot; hidden&gt;
+  &lt;h1&gt;Sudah tersusun&lt;/h1&gt;&lt;p id=&quot;ring&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;cekt&quot;&gt;&lt;/p&gt;&lt;ul id=&quot;cek&quot;&gt;&lt;/ul&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;masuk&quot;&gt;Masukkan ke timeline&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;lagi&quot;&gt;Coba gaya atau folder lain&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;ragu&quot; hidden&gt;
+  &lt;h1&gt;Bantu sebentar, ini suara siapa?&lt;/h1&gt;&lt;p&gt;Putar suaranya, lalu klik orangnya.&lt;/p&gt;&lt;div id=&quot;tq&quot; class=&quot;gulir&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;lanjut&quot;&gt;Lanjut&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;salah&quot; hidden&gt;
+  &lt;h1 id=&quot;sj&quot;&gt;Belum bisa disusun&lt;/h1&gt;&lt;p id=&quot;st&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;ulang&quot;&gt;Coba lagi&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;ganti&quot;&gt;Pilih folder lain&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;log&quot;&gt;Lihat catatan&lt;/button&gt;
+&lt;/section&gt;
+&lt;script&gt;
+// Premiere + Node tiruan, hanya untuk melihat panel di browser. ?mode=siap|jalan|beres|ragu|salah
+var MODE=&#x27;siap&#x27;,LOGS={jalan:&#x27;@@{&quot;langkah&quot;:&quot;teks&quot;,&quot;teks&quot;:&quot;Mendengarkan obrolan&quot;,&quot;persen&quot;:42}\n&#x27;,
+beres:&#x27;@@{&quot;selesai&quot;:{&quot;menit&quot;:72.5,&quot;potongan&quot;:291,&quot;persen&quot;:{&quot;WIDE&quot;:20,&quot;TAMU&quot;:49,&quot;HOST&quot;:31},&quot;cek&quot;:[[2046,&quot;selaan tamu: bisa jadi&quot;],[4333,&quot;selaan tamu: tanggal 27&quot;]],&quot;xml&quot;:&quot;/x.xml&quot;,&quot;sequence&quot;:&quot;PutBal - SUSUN v1&quot;},&quot;persen&quot;:100}\n&#x27;,
+ragu:&#x27;@@{&quot;tanya&quot;:{&quot;wide&quot;:0,&quot;kamera&quot;:[{&quot;id&quot;:0,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:true},{&quot;id&quot;:1,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false},{&quot;id&quot;:2,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false}],&quot;mic&quot;:[{&quot;id&quot;:0,&quot;suara&quot;:&quot;a.wav&quot;},{&quot;id&quot;:1,&quot;suara&quot;:&quot;a.wav&quot;}]}}\n&#x27;,
+salah:&#x27;@@{&quot;masalah&quot;:&quot;Aku nggak nemu rekaman mic per orang di folder ini. Masukkan file mic-nya (misalnya TRACK01.WAV dan TRACK02.WAV) ke folder yang sama dengan videonya, lalu coba lagi.&quot;}\n&#x27;};
+window.PANGGIL=[];var Buffer={alloc:function(n){return {t:&#x27;&#x27;,toString:function(){return this.t}}}},process={pid:1,kill:function(p,s){PANGGIL.push([&#x27;kill&#x27;,p,s])}};
+function require(n){return {fs:{existsSync:function(){return MODE!==&#x27;pasang&#x27;},writeFileSync:function(a,b){PANGGIL.push([&#x27;tulis&#x27;,a,b])},openSync:function(){return 1},closeSync:function(){},fstatSync:function(){return {size:(LOGS[MODE]||&#x27;&#x27;).length}},readSync:function(fd,b){b.t=LOGS[MODE]||&#x27;&#x27;;return b.t.length},readFileSync:function(){if(MODE===&#x27;siap&#x27;||MODE===&#x27;pasang&#x27;)throw 1;return JSON.stringify({pid:9,folder:&#x27;/Volumes/HARDISK/Podcast/Episode 8&#x27;,mulai:Date.now()-5e5,project:&#x27;/a.prproj&#x27;})}},
+path:{join:function(){return [].join.call(arguments,&#x27;/&#x27;)},basename:function(p){return p.split(&#x27;/&#x27;).pop()},dirname:function(p){return p}},os:{homedir:function(){return &#x27;/h&#x27;},tmpdir:function(){return &#x27;/t&#x27;}},child_process:{spawn:function(a,b){PANGGIL.push([&#x27;spawn&#x27;,a,b]);return {pid:9,unref:function(){},on:function(){}}}}}[n]}
+window.cep={fs:{showOpenDialogEx:function(){return {data:[&#x27;/Volumes/HARDISK/Episode 8&#x27;]}}}};
+&lt;/script&gt;&lt;script&gt;var SystemPath={EXTENSION:1};function CSInterface(){this.getSystemPath=function(){return &#x27;/ext&#x27;};this.evalScript=function(s,f){PANGGIL.push([&#x27;ps&#x27;,s]);f(/project/.test(s)?&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;/a.prproj&quot;}&#x27;:&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;PutBal&quot;}&#x27;)}}&lt;/script&gt;&lt;script&gt;(function () {
+  var fs = require(&#x27;fs&#x27;), path = require(&#x27;path&#x27;), os = require(&#x27;os&#x27;), cp = require(&#x27;child_process&#x27;), cs = new CSInterface();
+  var WIN = process.platform === &#x27;win32&#x27;, PASANG = WIN ? &#x27;PASANG.bat&#x27; : &#x27;PASANG.command&#x27;;
+  var DATA = WIN ? path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), &#x27;AppData/Local&#x27;), &#x27;DUMBPOD&#x27;) : path.join(os.homedir(), &#x27;Library/Application Support/DUMBPOD&#x27;);
+  var PY = path.join(DATA, WIN ? &#x27;venv/Scripts/pythonw.exe&#x27; : &#x27;venv/bin/python&#x27;), LOG = path.join(DATA, &#x27;catatan.txt&#x27;), ST = path.join(DATA, &#x27;panel.json&#x27;);
+  var MESIN = path.join(cs.getSystemPath(SystemPath.EXTENSION), &#x27;mesin/dumbpod.py&#x27;), $ = function (i) { return document.getElementById(i); };
+  var S = null, baca = 0, sisa = &#x27;&#x27;, jam = null, hasil = null;
+  function lihat(n) { [&#x27;siap&#x27;, &#x27;jalan&#x27;, &#x27;beres&#x27;, &#x27;ragu&#x27;, &#x27;salah&#x27;].forEach(function (x) { $(x).hidden = x !== n; }); }
+  function simpan() { try { fs.writeFileSync(ST, JSON.stringify(S)); } catch (e) {} }
+  function ps(fn, a) { return new Promise(function (ok) { cs.evalScript(&#x27;DUMBPOD.&#x27; + fn + &#x27;(&#x27; + (a || []).map(function (x) { return JSON.stringify(x).replace(/[\u007f-\uffff]/g, function (c) { return &#x27;\\u&#x27; + (&#x27;0000&#x27; + c.charCodeAt(0).toString(16)).slice(-4); }); }).join(&#x27;,&#x27;) + &#x27;)&#x27;, function (r) { try { ok(JSON.parse(r)); } catch (e) { ok({ ok: false, data: &#x27;Premiere tidak menjawab. Coba sekali lagi.&#x27; }); } }); }); }
+  function hidup(p) { try { process.kill(p, 0); return true; } catch (e) { return false; } }
+  function salah(t, j) { berhentiPantau(); $(&#x27;sj&#x27;).textContent = j || &#x27;Belum bisa disusun&#x27;; $(&#x27;st&#x27;).textContent = t; lihat(&#x27;salah&#x27;); if (S) { S.pid = 0; simpan(); } }
+  function kurang() {
+    var P = [[PY, &#x27;mesin&#x27;], [path.join(DATA, &#x27;model/whisper&#x27;, WIN ? &#x27;model.bin&#x27; : &#x27;weights.safetensors&#x27;), &#x27;telinga (transkrip)&#x27;], [path.join(DATA, &#x27;model/ast/model.safetensors&#x27;), &#x27;pendeteksi ketawa&#x27;], [path.join(DATA, &#x27;model/face_landmarker.task&#x27;), &#x27;pengenal wajah&#x27;]];
+    return P.filter(function (x) { return !fs.existsSync(x[0]); }).map(function (x) { return x[1]; });
+  }
+  function mulai(folder, jawab) {
+    var k = kurang(); if (k.length) return salah(&#x27;Yang belum ada: &#x27; + k.join(&#x27;, &#x27;) + &#x27;. Buka file &#x27; + PASANG + &#x27; dulu, cukup sekali.&#x27;, &#x27;DUMBPOD belum selesai dipasang&#x27;);
+    var a = [&#x27;-u&#x27;, MESIN, folder, &#x27;--gaya&#x27;, document.querySelector(&#x27;[name=gaya]:checked&#x27;).value];
+    if (jawab) { var f = path.join(DATA, &#x27;jawab.json&#x27;); fs.writeFileSync(f, JSON.stringify(jawab)); a.push(&#x27;--jawab&#x27;, f); }
+    ps(&#x27;project&#x27;).then(function (r) {
+      var fd = fs.openSync(LOG, &#x27;w&#x27;), env = {}, p;
+      if (WIN) { Object.keys(process.env).forEach(function (k) { if (!/^PYTHON/i.test(k)) env[k] = process.env[k]; }); env.PYTHONUTF8 = &#x27;1&#x27;; p = cp.spawn(PY, a.concat(&#x27;--catatan&#x27;, LOG), { detached: true, stdio: &#x27;ignore&#x27;, windowsHide: true, env: env }); }      // pythonw = tanpa jendela hitam, catatan ditulis mesinnya sendiri
+      else p = cp.spawn(PY, a, { detached: true, stdio: [&#x27;ignore&#x27;, fd, fd], env: { HOME: os.homedir(), PATH: &#x27;/usr/bin:/bin:/usr/sbin:/sbin&#x27;, LANG: &#x27;en_US.UTF-8&#x27;, TMPDIR: os.tmpdir() } });
+      p.on(&#x27;error&#x27;, function (e) { salah(&#x27;Mesinnya nggak bisa dijalankan. Buka &#x27; + PASANG + &#x27; sekali lagi. (&#x27; + e.message + &#x27;)&#x27;); });
+      fs.closeSync(fd); p.unref(); S = { pid: p.pid, folder: folder, mulai: Date.now(), project: r.ok ? r.data : &#x27;&#x27;, masuk: false }; simpan(); pantau();
+    });
+  }
+  function berhentiPantau() { clearInterval(jam); jam = null; }
+  function pantau() { berhentiPantau(); baca = 0; sisa = &#x27;&#x27;; hasil = null; $(&#x27;lk&#x27;).textContent = &#x27;Mulai…&#x27;; $(&#x27;isi&#x27;).style.width = &#x27;0&#x27;; $(&#x27;ket&#x27;).textContent = &#x27;&#x27;; $(&#x27;folder&#x27;).textContent = path.basename(S.folder); lihat(&#x27;jalan&#x27;); jam = setInterval(tik, 700); tik(); }
+  function url(p) { return encodeURI((WIN ? &#x27;file:///&#x27; : &#x27;file://&#x27;) + p.replace(/\\/g, &#x27;/&#x27;)).replace(/#/g, &#x27;%23&#x27;); }
+  function menit(ms) { var m = Math.max(1, Math.round(ms / 60000)); return m + &#x27; menit&#x27;; }
+  function tik() {
+    var mati = !hidup(S.pid), b; try { var fd = fs.openSync(LOG, &#x27;r&#x27;), n = fs.fstatSync(fd).size - baca; b = Buffer.alloc(Math.max(0, n)); if (n &gt; 0) baca += fs.readSync(fd, b, 0, n, baca); fs.closeSync(fd); } catch (e) { b = Buffer.alloc(0); }
+    var L = (sisa + b.toString(&#x27;utf8&#x27;)).split(&#x27;\n&#x27;), akhir = null; sisa = L.pop();
+    L.forEach(function (l) { if (l.slice(0, 2) !== &#x27;@@&#x27;) return; var j; try { j = JSON.parse(l.slice(2)); } catch (e) { return; }
+      if (j.langkah) { $(&#x27;lk&#x27;).textContent = j.teks; $(&#x27;isi&#x27;).style.width = j.persen + &#x27;%&#x27;; var t = Date.now() - S.mulai; $(&#x27;ket&#x27;).textContent = j.persen + &#x27;%, sudah &#x27; + menit(t) + (j.persen &gt; 14 ? &#x27;, kira-kira &#x27; + menit(t * (100 - j.persen) / j.persen) + &#x27; lagi&#x27; : &#x27;&#x27;); }
+      if (j.selesai || j.masalah || j.tanya) akhir = j; });
+    if (akhir) { berhentiPantau(); if (akhir.masalah) return salah(akhir.masalah); if (akhir.tanya) return ragu(akhir.tanya); return beres(akhir.selesai); }
+    if (mati) salah(&#x27;Prosesnya berhenti sebelum selesai. Klik Coba lagi, nanti lanjut dari langkah terakhir.&#x27;);
+  }
+  function tc(s) { var m = Math.floor(s / 60), d = Math.floor(s % 60); return m + &#x27;:&#x27; + (d &lt; 10 ? &#x27;0&#x27; : &#x27;&#x27;) + d; }
+  function beres(r) {
+    hasil = r; S.pid = 0; simpan();
+    $(&#x27;ring&#x27;).textContent = String(r.menit).replace(&#x27;.&#x27;, &#x27;,&#x27;) + &#x27; menit, &#x27; + r.potongan + &#x27; potongan. Wide &#x27; + (r.persen.WIDE || 0) + &#x27;% dari video.&#x27;;
+    $(&#x27;cekt&#x27;).textContent = r.cek.length ? &#x27;Tonton dulu bagian ini (ada marker CEK di timeline):&#x27; : &#x27;Tetap tonton sekali sebelum upload.&#x27;;
+    var u = $(&#x27;cek&#x27;); u.textContent = &#x27;&#x27;; r.cek.forEach(function (c) { var li = document.createElement(&#x27;li&#x27;), b = document.createElement(&#x27;b&#x27;); b.textContent = tc(c[0]); li.appendChild(b); li.appendChild(document.createTextNode(c[1])); u.appendChild(li); });
+    lihat(&#x27;beres&#x27;); tombol(S.masuk);
+    if (!S.masuk) ps(&#x27;project&#x27;).then(function (p) { if (p.ok &amp;&amp; p.data &amp;&amp; p.data === S.project) masukkan(); });      // project masih sama -&gt; langsung masuk timeline
+  }
+  function tombol(sudah) { $(&#x27;masuk&#x27;).textContent = sudah ? &#x27;Masukkan sekali lagi&#x27; : &#x27;Masukkan ke timeline&#x27;; $(&#x27;masuk&#x27;).className = sudah ? &#x27;biasa&#x27; : &#x27;utama&#x27;; }
+  function masukkan() {
+    $(&#x27;masuk&#x27;).disabled = true; $(&#x27;masuk&#x27;).textContent = &#x27;Sedang dimasukkan…&#x27;;
+    return ps(&#x27;masukkan&#x27;, [hasil.xml, hasil.sequence]).then(function (r) { $(&#x27;masuk&#x27;).disabled = false; S.masuk = S.masuk || r.ok; simpan(); tombol(S.masuk); if (!r.ok) $(&#x27;cekt&#x27;).textContent = r.data; });
+  }
+  function ragu(T) {
+    var q = $(&#x27;tq&#x27;), pilih = {}; q.textContent = &#x27;&#x27;; S.pid = 0; simpan(); $(&#x27;lanjut&#x27;).disabled = true;
+    T.mic.forEach(function (m, n) {
+      var d = document.createElement(&#x27;div&#x27;), a = document.createElement(&#x27;audio&#x27;), g = document.createElement(&#x27;div&#x27;); d.className = &#x27;orang&#x27;; g.className = &#x27;gb&#x27;; a.controls = true; a.style.width = &#x27;100%&#x27;; a.src = url(m.suara); a.setAttribute(&#x27;aria-label&#x27;, &#x27;Suara &#x27; + (n + 1));
+      T.kamera.filter(function (k) { return !k.wide; }).forEach(function (k) { var b = document.createElement(&#x27;button&#x27;), i = document.createElement(&#x27;img&#x27;); i.src = url(k.gambar) + &#x27;?&#x27; + Date.now(); i.alt = &#x27;Kamera &#x27; + (k.id + 1); b.setAttribute(&#x27;aria-pressed&#x27;, &#x27;false&#x27;); b.appendChild(i);
+        b.onclick = function () { pilih[m.id] = k.id; [].forEach.call(g.children, function (x) { x.setAttribute(&#x27;aria-pressed&#x27;, String(x === b)); }); $(&#x27;lanjut&#x27;).disabled = Object.keys(pilih).length &lt; T.mic.length; }; g.appendChild(b); });
+      d.appendChild(a); d.appendChild(g); q.appendChild(d);
+    });
+    $(&#x27;lanjut&#x27;).onclick = function () { var P = {}; Object.keys(pilih).forEach(function (m) { (P[pilih[m]] = P[pilih[m]] || []).push(Number(m)); }); mulai(S.folder, { wide: T.wide, punya: P, yakin: 1 }); };
+    lihat(&#x27;ragu&#x27;);
+  }
+  // jendela mulai dari: folder terakhir -&gt; folder project Premiere -&gt; hardisk luar -&gt; rumah (jangan kosong: Premiere melemparnya ke Documents)
+  function awalFolder(proj) {
+    proj = (proj || &#x27;&#x27;).replace(/^\\\\\?\\/, &#x27;&#x27;);      // Premiere Windows: \\?\C:\...
+    var L = [S &amp;&amp; S.folder ? path.dirname(S.folder) : &#x27;&#x27;, proj ? path.dirname(proj) : &#x27;&#x27;];
+    if (!WIN) try { if (fs.readdirSync(&#x27;/Volumes&#x27;).some(function (v) { return v[0] !== &#x27;.&#x27; &amp;&amp; !fs.lstatSync(&#x27;/Volumes/&#x27; + v).isSymbolicLink(); })) L.push(&#x27;/Volumes&#x27;); } catch (e) {}
+    return L.concat(os.homedir()).filter(function (p) { return p &amp;&amp; fs.existsSync(p); })[0];
+  }
+  function pilihFolder() {
+    ps(&#x27;project&#x27;).then(function (p) {
+      var r = window.cep.fs.showOpenDialogEx(false, true, &#x27;Pilih folder podcast&#x27;, awalFolder(p.ok ? p.data : &#x27;&#x27;)), f = r &amp;&amp; r.data &amp;&amp; r.data[0]; if (!f) return;
+      if (/^file:/.test(f)) f = decodeURIComponent(f.replace(WIN ? /^file:\/\/(localhost)?\// : /^file:\/\/(localhost)?/, &#x27;&#x27;)); else if (!fs.existsSync(f)) { try { f = decodeURIComponent(f); } catch (e) {} }
+      mulai(f);
+    });
+  }
+  $(&#x27;taruh&#x27;).onclick = pilihFolder; $(&#x27;ganti&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;lagi&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;masuk&#x27;).onclick = masukkan;
+  $(&#x27;ulang&#x27;).onclick = function () { if (S &amp;&amp; S.folder) mulai(S.folder); else lihat(&#x27;siap&#x27;); }; $(&#x27;log&#x27;).onclick = function () { if (WIN) cp.spawn(&#x27;notepad.exe&#x27;, [LOG]); else cp.spawn(&#x27;/usr/bin/open&#x27;, [&#x27;-a&#x27;, &#x27;TextEdit&#x27;, LOG]); };
+  $(&#x27;stop&#x27;).onclick = function () { berhentiPantau(); try { if (WIN) cp.spawnSync(&#x27;taskkill&#x27;, [&#x27;/PID&#x27;, String(S.pid), &#x27;/T&#x27;, &#x27;/F&#x27;], { windowsHide: true }); else process.kill(-S.pid, &#x27;SIGTERM&#x27;); } catch (e) {} S.pid = 0; simpan(); lihat(&#x27;siap&#x27;); };
+  document.body.addEventListener(&#x27;dragover&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;masuk&#x27;; }); document.body.addEventListener(&#x27;dragleave&#x27;, function () { $(&#x27;taruh&#x27;).className = &#x27;&#x27;; });
+  document.body.addEventListener(&#x27;drop&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;&#x27;; var f = e.dataTransfer.files[0]; if ($(&#x27;siap&#x27;).hidden || !f) return; if (f.path &amp;&amp; fs.existsSync(f.path) &amp;&amp; fs.statSync(f.path).isDirectory()) mulai(f.path); });
+  function arti() { [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { r.parentNode.className = r.checked ? &#x27;pilih&#x27; : &#x27;&#x27;; }); $(&#x27;artigaya&#x27;).textContent = document.querySelector(&#x27;[name=gaya]:checked&#x27;).getAttribute(&#x27;data-arti&#x27;); }
+  [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { if (r.value === ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).getItem(&#x27;gaya&#x27;)) r.checked = true; r.onchange = function () { ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).setItem(&#x27;gaya&#x27;, r.value); arti(); }; }); arti();
+  try { S = JSON.parse(fs.readFileSync(ST, &#x27;utf8&#x27;)); } catch (e) {}
+  if (S &amp;&amp; S.pid) pantau();           // panel ditutup di tengah jalan: sambung lagi
+})();
+&lt;/script&gt;&lt;/html&gt;
+"></iframe><iframe style="width:320px;height:410px;border:0" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;id&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;DUMBPOD&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;padding:18px;background:#121212;color:#f5f3ea;font:14px/1.5 -apple-system,&quot;Segoe UI&quot;,sans-serif;display:flex;flex-direction:column}
+section{flex:1;min-height:0;display:flex;flex-direction:column}
+h1.merek{font-size:30px;font-weight:900;letter-spacing:-1px;color:#ffd60a;margin:0}
+h1{font-size:19px;line-height:1.3;font-weight:650;margin:0 0 6px}p{margin:0 0 12px;color:#b5b1a2}
+button{font:inherit;color:inherit;border:0;border-radius:10px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.utama{background:#ffd60a;color:#151200;font-weight:650;padding:13px 16px;width:100%}.utama:hover{background:#ffe34d}
+.biasa{background:#2b2b2b;padding:10px 14px;width:100%;margin-top:8px}.biasa:hover{background:#3a3a3a}
+:focus-visible{outline:2px solid #fff0a0;outline-offset:2px}
+#taruh{flex:1;min-height:110px;max-height:260px;background:#1b1b1b;border:2px dashed #6b6020;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
+#taruh:hover,#taruh.masuk{border-color:#ffd60a;background:#24220f}#taruh b{font-size:17px}#taruh span{color:#b5b1a2;font-size:13px;margin-top:4px}
+#bar{height:10px;border-radius:9px;background:#2b2b2b;overflow:hidden;margin:6px 0 8px}#isi{height:100%;width:0;background:#ffd60a;border-radius:9px;transition:width .5s}
+.kecil{font-size:13px;color:#b5b1a2}#folder{overflow-wrap:anywhere}
+ul{list-style:none;padding:0;margin:0 0 14px;overflow:auto}li{padding:7px 0;border-top:1px solid #2b2b2b;font-size:13px;overflow-wrap:anywhere}li b{color:#ffe34d;font-variant-numeric:tabular-nums;margin-right:6px}
+.orang{margin:0 0 16px}.gb{display:flex;gap:8px;margin-top:8px}.gb button{flex:1;padding:0;background:#1b1b1b;border:3px solid transparent;overflow:hidden;min-width:0}.gb img{width:100%;display:block}.gb button[aria-pressed=true]{border-color:#ffd60a}
+.gaya{border:0;margin:0 0 14px;padding:0;min-width:0}.gaya legend{font-size:13px;color:#b5b1a2;margin-bottom:6px;padding:0}.gaya div{display:flex;gap:6px}.gaya label{flex:1;text-align:center;font-weight:650;background:#1b1b1b;border:2px solid transparent;border-radius:10px;padding:8px 4px;cursor:pointer}.gaya label:hover{background:#262626}.gaya label.pilih{border-color:#ffd60a;background:#24220f;color:#ffd60a}.gaya label:focus-within{outline:2px solid #fff0a0;outline-offset:2px}.gaya input{position:absolute;opacity:0}#artigaya{margin:7px 0 0;min-height:36px}
+.ruang{flex:1}.gulir{overflow:auto;flex:1;min-height:0}
+@media (prefers-reduced-motion:reduce){#isi{transition:none}}
+&lt;/style&gt;
+&lt;section id=&quot;siap&quot;&gt;
+  &lt;h1 class=&quot;merek&quot;&gt;DUMBPOD&lt;/h1&gt;&lt;p&gt;Masukin satu folder, kelar. Nggak perlu mikir.&lt;/p&gt;
+  &lt;fieldset class=&quot;gaya&quot;&gt;&lt;legend&gt;Gaya&lt;/legend&gt;&lt;div&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;calm&quot; checked data-arti=&quot;Kayak PutBal. Tenang, tapi sahut-sahutannya tetap hidup.&quot;&gt;Calm&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;serius&quot; data-arti=&quot;Kayak Endgame-nya Gita Wirjawan. Jarang pindah kamera, fokus ke isi.&quot;&gt;Serius&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;rame&quot; data-arti=&quot;Kayak podcast Deddy Corbuzier atau Vindes. Cepat pindah, reaksi ikut kelihatan.&quot;&gt;Rame&lt;/label&gt;&lt;/div&gt;
+    &lt;p class=&quot;kecil&quot; id=&quot;artigaya&quot;&gt;&lt;/p&gt;
+  &lt;/fieldset&gt;
+  &lt;button id=&quot;taruh&quot;&gt;&lt;b&gt;Pilih folder podcast&lt;/b&gt;&lt;span&gt;Isinya video semua kamera dan rekaman mic, dari satu episode&lt;/span&gt;&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;jalan&quot; hidden&gt;
+  &lt;h1 id=&quot;lk&quot; role=&quot;status&quot;&gt;Mulai…&lt;/h1&gt;&lt;div id=&quot;bar&quot;&gt;&lt;div id=&quot;isi&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot; id=&quot;ket&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;folder&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot;&gt;Boleh sambil ngedit yang lain. Jangan cabut hardisk atau tutup laptop.&lt;/p&gt;&lt;button class=&quot;biasa&quot; id=&quot;stop&quot;&gt;Berhenti&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;beres&quot; hidden&gt;
+  &lt;h1&gt;Sudah tersusun&lt;/h1&gt;&lt;p id=&quot;ring&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;cekt&quot;&gt;&lt;/p&gt;&lt;ul id=&quot;cek&quot;&gt;&lt;/ul&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;masuk&quot;&gt;Masukkan ke timeline&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;lagi&quot;&gt;Coba gaya atau folder lain&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;ragu&quot; hidden&gt;
+  &lt;h1&gt;Bantu sebentar, ini suara siapa?&lt;/h1&gt;&lt;p&gt;Putar suaranya, lalu klik orangnya.&lt;/p&gt;&lt;div id=&quot;tq&quot; class=&quot;gulir&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;lanjut&quot;&gt;Lanjut&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;salah&quot; hidden&gt;
+  &lt;h1 id=&quot;sj&quot;&gt;Belum bisa disusun&lt;/h1&gt;&lt;p id=&quot;st&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;ulang&quot;&gt;Coba lagi&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;ganti&quot;&gt;Pilih folder lain&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;log&quot;&gt;Lihat catatan&lt;/button&gt;
+&lt;/section&gt;
+&lt;script&gt;
+// Premiere + Node tiruan, hanya untuk melihat panel di browser. ?mode=siap|jalan|beres|ragu|salah
+var MODE=&#x27;jalan&#x27;,LOGS={jalan:&#x27;@@{&quot;langkah&quot;:&quot;teks&quot;,&quot;teks&quot;:&quot;Mendengarkan obrolan&quot;,&quot;persen&quot;:42}\n&#x27;,
+beres:&#x27;@@{&quot;selesai&quot;:{&quot;menit&quot;:72.5,&quot;potongan&quot;:291,&quot;persen&quot;:{&quot;WIDE&quot;:20,&quot;TAMU&quot;:49,&quot;HOST&quot;:31},&quot;cek&quot;:[[2046,&quot;selaan tamu: bisa jadi&quot;],[4333,&quot;selaan tamu: tanggal 27&quot;]],&quot;xml&quot;:&quot;/x.xml&quot;,&quot;sequence&quot;:&quot;PutBal - SUSUN v1&quot;},&quot;persen&quot;:100}\n&#x27;,
+ragu:&#x27;@@{&quot;tanya&quot;:{&quot;wide&quot;:0,&quot;kamera&quot;:[{&quot;id&quot;:0,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:true},{&quot;id&quot;:1,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false},{&quot;id&quot;:2,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false}],&quot;mic&quot;:[{&quot;id&quot;:0,&quot;suara&quot;:&quot;a.wav&quot;},{&quot;id&quot;:1,&quot;suara&quot;:&quot;a.wav&quot;}]}}\n&#x27;,
+salah:&#x27;@@{&quot;masalah&quot;:&quot;Aku nggak nemu rekaman mic per orang di folder ini. Masukkan file mic-nya (misalnya TRACK01.WAV dan TRACK02.WAV) ke folder yang sama dengan videonya, lalu coba lagi.&quot;}\n&#x27;};
+window.PANGGIL=[];var Buffer={alloc:function(n){return {t:&#x27;&#x27;,toString:function(){return this.t}}}},process={pid:1,kill:function(p,s){PANGGIL.push([&#x27;kill&#x27;,p,s])}};
+function require(n){return {fs:{existsSync:function(){return MODE!==&#x27;pasang&#x27;},writeFileSync:function(a,b){PANGGIL.push([&#x27;tulis&#x27;,a,b])},openSync:function(){return 1},closeSync:function(){},fstatSync:function(){return {size:(LOGS[MODE]||&#x27;&#x27;).length}},readSync:function(fd,b){b.t=LOGS[MODE]||&#x27;&#x27;;return b.t.length},readFileSync:function(){if(MODE===&#x27;siap&#x27;||MODE===&#x27;pasang&#x27;)throw 1;return JSON.stringify({pid:9,folder:&#x27;/Volumes/HARDISK/Podcast/Episode 8&#x27;,mulai:Date.now()-5e5,project:&#x27;/a.prproj&#x27;})}},
+path:{join:function(){return [].join.call(arguments,&#x27;/&#x27;)},basename:function(p){return p.split(&#x27;/&#x27;).pop()},dirname:function(p){return p}},os:{homedir:function(){return &#x27;/h&#x27;},tmpdir:function(){return &#x27;/t&#x27;}},child_process:{spawn:function(a,b){PANGGIL.push([&#x27;spawn&#x27;,a,b]);return {pid:9,unref:function(){},on:function(){}}}}}[n]}
+window.cep={fs:{showOpenDialogEx:function(){return {data:[&#x27;/Volumes/HARDISK/Episode 8&#x27;]}}}};
+&lt;/script&gt;&lt;script&gt;var SystemPath={EXTENSION:1};function CSInterface(){this.getSystemPath=function(){return &#x27;/ext&#x27;};this.evalScript=function(s,f){PANGGIL.push([&#x27;ps&#x27;,s]);f(/project/.test(s)?&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;/a.prproj&quot;}&#x27;:&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;PutBal&quot;}&#x27;)}}&lt;/script&gt;&lt;script&gt;(function () {
+  var fs = require(&#x27;fs&#x27;), path = require(&#x27;path&#x27;), os = require(&#x27;os&#x27;), cp = require(&#x27;child_process&#x27;), cs = new CSInterface();
+  var WIN = process.platform === &#x27;win32&#x27;, PASANG = WIN ? &#x27;PASANG.bat&#x27; : &#x27;PASANG.command&#x27;;
+  var DATA = WIN ? path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), &#x27;AppData/Local&#x27;), &#x27;DUMBPOD&#x27;) : path.join(os.homedir(), &#x27;Library/Application Support/DUMBPOD&#x27;);
+  var PY = path.join(DATA, WIN ? &#x27;venv/Scripts/pythonw.exe&#x27; : &#x27;venv/bin/python&#x27;), LOG = path.join(DATA, &#x27;catatan.txt&#x27;), ST = path.join(DATA, &#x27;panel.json&#x27;);
+  var MESIN = path.join(cs.getSystemPath(SystemPath.EXTENSION), &#x27;mesin/dumbpod.py&#x27;), $ = function (i) { return document.getElementById(i); };
+  var S = null, baca = 0, sisa = &#x27;&#x27;, jam = null, hasil = null;
+  function lihat(n) { [&#x27;siap&#x27;, &#x27;jalan&#x27;, &#x27;beres&#x27;, &#x27;ragu&#x27;, &#x27;salah&#x27;].forEach(function (x) { $(x).hidden = x !== n; }); }
+  function simpan() { try { fs.writeFileSync(ST, JSON.stringify(S)); } catch (e) {} }
+  function ps(fn, a) { return new Promise(function (ok) { cs.evalScript(&#x27;DUMBPOD.&#x27; + fn + &#x27;(&#x27; + (a || []).map(function (x) { return JSON.stringify(x).replace(/[\u007f-\uffff]/g, function (c) { return &#x27;\\u&#x27; + (&#x27;0000&#x27; + c.charCodeAt(0).toString(16)).slice(-4); }); }).join(&#x27;,&#x27;) + &#x27;)&#x27;, function (r) { try { ok(JSON.parse(r)); } catch (e) { ok({ ok: false, data: &#x27;Premiere tidak menjawab. Coba sekali lagi.&#x27; }); } }); }); }
+  function hidup(p) { try { process.kill(p, 0); return true; } catch (e) { return false; } }
+  function salah(t, j) { berhentiPantau(); $(&#x27;sj&#x27;).textContent = j || &#x27;Belum bisa disusun&#x27;; $(&#x27;st&#x27;).textContent = t; lihat(&#x27;salah&#x27;); if (S) { S.pid = 0; simpan(); } }
+  function kurang() {
+    var P = [[PY, &#x27;mesin&#x27;], [path.join(DATA, &#x27;model/whisper&#x27;, WIN ? &#x27;model.bin&#x27; : &#x27;weights.safetensors&#x27;), &#x27;telinga (transkrip)&#x27;], [path.join(DATA, &#x27;model/ast/model.safetensors&#x27;), &#x27;pendeteksi ketawa&#x27;], [path.join(DATA, &#x27;model/face_landmarker.task&#x27;), &#x27;pengenal wajah&#x27;]];
+    return P.filter(function (x) { return !fs.existsSync(x[0]); }).map(function (x) { return x[1]; });
+  }
+  function mulai(folder, jawab) {
+    var k = kurang(); if (k.length) return salah(&#x27;Yang belum ada: &#x27; + k.join(&#x27;, &#x27;) + &#x27;. Buka file &#x27; + PASANG + &#x27; dulu, cukup sekali.&#x27;, &#x27;DUMBPOD belum selesai dipasang&#x27;);
+    var a = [&#x27;-u&#x27;, MESIN, folder, &#x27;--gaya&#x27;, document.querySelector(&#x27;[name=gaya]:checked&#x27;).value];
+    if (jawab) { var f = path.join(DATA, &#x27;jawab.json&#x27;); fs.writeFileSync(f, JSON.stringify(jawab)); a.push(&#x27;--jawab&#x27;, f); }
+    ps(&#x27;project&#x27;).then(function (r) {
+      var fd = fs.openSync(LOG, &#x27;w&#x27;), env = {}, p;
+      if (WIN) { Object.keys(process.env).forEach(function (k) { if (!/^PYTHON/i.test(k)) env[k] = process.env[k]; }); env.PYTHONUTF8 = &#x27;1&#x27;; p = cp.spawn(PY, a.concat(&#x27;--catatan&#x27;, LOG), { detached: true, stdio: &#x27;ignore&#x27;, windowsHide: true, env: env }); }      // pythonw = tanpa jendela hitam, catatan ditulis mesinnya sendiri
+      else p = cp.spawn(PY, a, { detached: true, stdio: [&#x27;ignore&#x27;, fd, fd], env: { HOME: os.homedir(), PATH: &#x27;/usr/bin:/bin:/usr/sbin:/sbin&#x27;, LANG: &#x27;en_US.UTF-8&#x27;, TMPDIR: os.tmpdir() } });
+      p.on(&#x27;error&#x27;, function (e) { salah(&#x27;Mesinnya nggak bisa dijalankan. Buka &#x27; + PASANG + &#x27; sekali lagi. (&#x27; + e.message + &#x27;)&#x27;); });
+      fs.closeSync(fd); p.unref(); S = { pid: p.pid, folder: folder, mulai: Date.now(), project: r.ok ? r.data : &#x27;&#x27;, masuk: false }; simpan(); pantau();
+    });
+  }
+  function berhentiPantau() { clearInterval(jam); jam = null; }
+  function pantau() { berhentiPantau(); baca = 0; sisa = &#x27;&#x27;; hasil = null; $(&#x27;lk&#x27;).textContent = &#x27;Mulai…&#x27;; $(&#x27;isi&#x27;).style.width = &#x27;0&#x27;; $(&#x27;ket&#x27;).textContent = &#x27;&#x27;; $(&#x27;folder&#x27;).textContent = path.basename(S.folder); lihat(&#x27;jalan&#x27;); jam = setInterval(tik, 700); tik(); }
+  function url(p) { return encodeURI((WIN ? &#x27;file:///&#x27; : &#x27;file://&#x27;) + p.replace(/\\/g, &#x27;/&#x27;)).replace(/#/g, &#x27;%23&#x27;); }
+  function menit(ms) { var m = Math.max(1, Math.round(ms / 60000)); return m + &#x27; menit&#x27;; }
+  function tik() {
+    var mati = !hidup(S.pid), b; try { var fd = fs.openSync(LOG, &#x27;r&#x27;), n = fs.fstatSync(fd).size - baca; b = Buffer.alloc(Math.max(0, n)); if (n &gt; 0) baca += fs.readSync(fd, b, 0, n, baca); fs.closeSync(fd); } catch (e) { b = Buffer.alloc(0); }
+    var L = (sisa + b.toString(&#x27;utf8&#x27;)).split(&#x27;\n&#x27;), akhir = null; sisa = L.pop();
+    L.forEach(function (l) { if (l.slice(0, 2) !== &#x27;@@&#x27;) return; var j; try { j = JSON.parse(l.slice(2)); } catch (e) { return; }
+      if (j.langkah) { $(&#x27;lk&#x27;).textContent = j.teks; $(&#x27;isi&#x27;).style.width = j.persen + &#x27;%&#x27;; var t = Date.now() - S.mulai; $(&#x27;ket&#x27;).textContent = j.persen + &#x27;%, sudah &#x27; + menit(t) + (j.persen &gt; 14 ? &#x27;, kira-kira &#x27; + menit(t * (100 - j.persen) / j.persen) + &#x27; lagi&#x27; : &#x27;&#x27;); }
+      if (j.selesai || j.masalah || j.tanya) akhir = j; });
+    if (akhir) { berhentiPantau(); if (akhir.masalah) return salah(akhir.masalah); if (akhir.tanya) return ragu(akhir.tanya); return beres(akhir.selesai); }
+    if (mati) salah(&#x27;Prosesnya berhenti sebelum selesai. Klik Coba lagi, nanti lanjut dari langkah terakhir.&#x27;);
+  }
+  function tc(s) { var m = Math.floor(s / 60), d = Math.floor(s % 60); return m + &#x27;:&#x27; + (d &lt; 10 ? &#x27;0&#x27; : &#x27;&#x27;) + d; }
+  function beres(r) {
+    hasil = r; S.pid = 0; simpan();
+    $(&#x27;ring&#x27;).textContent = String(r.menit).replace(&#x27;.&#x27;, &#x27;,&#x27;) + &#x27; menit, &#x27; + r.potongan + &#x27; potongan. Wide &#x27; + (r.persen.WIDE || 0) + &#x27;% dari video.&#x27;;
+    $(&#x27;cekt&#x27;).textContent = r.cek.length ? &#x27;Tonton dulu bagian ini (ada marker CEK di timeline):&#x27; : &#x27;Tetap tonton sekali sebelum upload.&#x27;;
+    var u = $(&#x27;cek&#x27;); u.textContent = &#x27;&#x27;; r.cek.forEach(function (c) { var li = document.createElement(&#x27;li&#x27;), b = document.createElement(&#x27;b&#x27;); b.textContent = tc(c[0]); li.appendChild(b); li.appendChild(document.createTextNode(c[1])); u.appendChild(li); });
+    lihat(&#x27;beres&#x27;); tombol(S.masuk);
+    if (!S.masuk) ps(&#x27;project&#x27;).then(function (p) { if (p.ok &amp;&amp; p.data &amp;&amp; p.data === S.project) masukkan(); });      // project masih sama -&gt; langsung masuk timeline
+  }
+  function tombol(sudah) { $(&#x27;masuk&#x27;).textContent = sudah ? &#x27;Masukkan sekali lagi&#x27; : &#x27;Masukkan ke timeline&#x27;; $(&#x27;masuk&#x27;).className = sudah ? &#x27;biasa&#x27; : &#x27;utama&#x27;; }
+  function masukkan() {
+    $(&#x27;masuk&#x27;).disabled = true; $(&#x27;masuk&#x27;).textContent = &#x27;Sedang dimasukkan…&#x27;;
+    return ps(&#x27;masukkan&#x27;, [hasil.xml, hasil.sequence]).then(function (r) { $(&#x27;masuk&#x27;).disabled = false; S.masuk = S.masuk || r.ok; simpan(); tombol(S.masuk); if (!r.ok) $(&#x27;cekt&#x27;).textContent = r.data; });
+  }
+  function ragu(T) {
+    var q = $(&#x27;tq&#x27;), pilih = {}; q.textContent = &#x27;&#x27;; S.pid = 0; simpan(); $(&#x27;lanjut&#x27;).disabled = true;
+    T.mic.forEach(function (m, n) {
+      var d = document.createElement(&#x27;div&#x27;), a = document.createElement(&#x27;audio&#x27;), g = document.createElement(&#x27;div&#x27;); d.className = &#x27;orang&#x27;; g.className = &#x27;gb&#x27;; a.controls = true; a.style.width = &#x27;100%&#x27;; a.src = url(m.suara); a.setAttribute(&#x27;aria-label&#x27;, &#x27;Suara &#x27; + (n + 1));
+      T.kamera.filter(function (k) { return !k.wide; }).forEach(function (k) { var b = document.createElement(&#x27;button&#x27;), i = document.createElement(&#x27;img&#x27;); i.src = url(k.gambar) + &#x27;?&#x27; + Date.now(); i.alt = &#x27;Kamera &#x27; + (k.id + 1); b.setAttribute(&#x27;aria-pressed&#x27;, &#x27;false&#x27;); b.appendChild(i);
+        b.onclick = function () { pilih[m.id] = k.id; [].forEach.call(g.children, function (x) { x.setAttribute(&#x27;aria-pressed&#x27;, String(x === b)); }); $(&#x27;lanjut&#x27;).disabled = Object.keys(pilih).length &lt; T.mic.length; }; g.appendChild(b); });
+      d.appendChild(a); d.appendChild(g); q.appendChild(d);
+    });
+    $(&#x27;lanjut&#x27;).onclick = function () { var P = {}; Object.keys(pilih).forEach(function (m) { (P[pilih[m]] = P[pilih[m]] || []).push(Number(m)); }); mulai(S.folder, { wide: T.wide, punya: P, yakin: 1 }); };
+    lihat(&#x27;ragu&#x27;);
+  }
+  // jendela mulai dari: folder terakhir -&gt; folder project Premiere -&gt; hardisk luar -&gt; rumah (jangan kosong: Premiere melemparnya ke Documents)
+  function awalFolder(proj) {
+    proj = (proj || &#x27;&#x27;).replace(/^\\\\\?\\/, &#x27;&#x27;);      // Premiere Windows: \\?\C:\...
+    var L = [S &amp;&amp; S.folder ? path.dirname(S.folder) : &#x27;&#x27;, proj ? path.dirname(proj) : &#x27;&#x27;];
+    if (!WIN) try { if (fs.readdirSync(&#x27;/Volumes&#x27;).some(function (v) { return v[0] !== &#x27;.&#x27; &amp;&amp; !fs.lstatSync(&#x27;/Volumes/&#x27; + v).isSymbolicLink(); })) L.push(&#x27;/Volumes&#x27;); } catch (e) {}
+    return L.concat(os.homedir()).filter(function (p) { return p &amp;&amp; fs.existsSync(p); })[0];
+  }
+  function pilihFolder() {
+    ps(&#x27;project&#x27;).then(function (p) {
+      var r = window.cep.fs.showOpenDialogEx(false, true, &#x27;Pilih folder podcast&#x27;, awalFolder(p.ok ? p.data : &#x27;&#x27;)), f = r &amp;&amp; r.data &amp;&amp; r.data[0]; if (!f) return;
+      if (/^file:/.test(f)) f = decodeURIComponent(f.replace(WIN ? /^file:\/\/(localhost)?\// : /^file:\/\/(localhost)?/, &#x27;&#x27;)); else if (!fs.existsSync(f)) { try { f = decodeURIComponent(f); } catch (e) {} }
+      mulai(f);
+    });
+  }
+  $(&#x27;taruh&#x27;).onclick = pilihFolder; $(&#x27;ganti&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;lagi&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;masuk&#x27;).onclick = masukkan;
+  $(&#x27;ulang&#x27;).onclick = function () { if (S &amp;&amp; S.folder) mulai(S.folder); else lihat(&#x27;siap&#x27;); }; $(&#x27;log&#x27;).onclick = function () { if (WIN) cp.spawn(&#x27;notepad.exe&#x27;, [LOG]); else cp.spawn(&#x27;/usr/bin/open&#x27;, [&#x27;-a&#x27;, &#x27;TextEdit&#x27;, LOG]); };
+  $(&#x27;stop&#x27;).onclick = function () { berhentiPantau(); try { if (WIN) cp.spawnSync(&#x27;taskkill&#x27;, [&#x27;/PID&#x27;, String(S.pid), &#x27;/T&#x27;, &#x27;/F&#x27;], { windowsHide: true }); else process.kill(-S.pid, &#x27;SIGTERM&#x27;); } catch (e) {} S.pid = 0; simpan(); lihat(&#x27;siap&#x27;); };
+  document.body.addEventListener(&#x27;dragover&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;masuk&#x27;; }); document.body.addEventListener(&#x27;dragleave&#x27;, function () { $(&#x27;taruh&#x27;).className = &#x27;&#x27;; });
+  document.body.addEventListener(&#x27;drop&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;&#x27;; var f = e.dataTransfer.files[0]; if ($(&#x27;siap&#x27;).hidden || !f) return; if (f.path &amp;&amp; fs.existsSync(f.path) &amp;&amp; fs.statSync(f.path).isDirectory()) mulai(f.path); });
+  function arti() { [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { r.parentNode.className = r.checked ? &#x27;pilih&#x27; : &#x27;&#x27;; }); $(&#x27;artigaya&#x27;).textContent = document.querySelector(&#x27;[name=gaya]:checked&#x27;).getAttribute(&#x27;data-arti&#x27;); }
+  [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { if (r.value === ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).getItem(&#x27;gaya&#x27;)) r.checked = true; r.onchange = function () { ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).setItem(&#x27;gaya&#x27;, r.value); arti(); }; }); arti();
+  try { S = JSON.parse(fs.readFileSync(ST, &#x27;utf8&#x27;)); } catch (e) {}
+  if (S &amp;&amp; S.pid) pantau();           // panel ditutup di tengah jalan: sambung lagi
+})();
+&lt;/script&gt;&lt;/html&gt;
+"></iframe><iframe style="width:320px;height:410px;border:0" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;id&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;DUMBPOD&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;padding:18px;background:#121212;color:#f5f3ea;font:14px/1.5 -apple-system,&quot;Segoe UI&quot;,sans-serif;display:flex;flex-direction:column}
+section{flex:1;min-height:0;display:flex;flex-direction:column}
+h1.merek{font-size:30px;font-weight:900;letter-spacing:-1px;color:#ffd60a;margin:0}
+h1{font-size:19px;line-height:1.3;font-weight:650;margin:0 0 6px}p{margin:0 0 12px;color:#b5b1a2}
+button{font:inherit;color:inherit;border:0;border-radius:10px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.utama{background:#ffd60a;color:#151200;font-weight:650;padding:13px 16px;width:100%}.utama:hover{background:#ffe34d}
+.biasa{background:#2b2b2b;padding:10px 14px;width:100%;margin-top:8px}.biasa:hover{background:#3a3a3a}
+:focus-visible{outline:2px solid #fff0a0;outline-offset:2px}
+#taruh{flex:1;min-height:110px;max-height:260px;background:#1b1b1b;border:2px dashed #6b6020;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
+#taruh:hover,#taruh.masuk{border-color:#ffd60a;background:#24220f}#taruh b{font-size:17px}#taruh span{color:#b5b1a2;font-size:13px;margin-top:4px}
+#bar{height:10px;border-radius:9px;background:#2b2b2b;overflow:hidden;margin:6px 0 8px}#isi{height:100%;width:0;background:#ffd60a;border-radius:9px;transition:width .5s}
+.kecil{font-size:13px;color:#b5b1a2}#folder{overflow-wrap:anywhere}
+ul{list-style:none;padding:0;margin:0 0 14px;overflow:auto}li{padding:7px 0;border-top:1px solid #2b2b2b;font-size:13px;overflow-wrap:anywhere}li b{color:#ffe34d;font-variant-numeric:tabular-nums;margin-right:6px}
+.orang{margin:0 0 16px}.gb{display:flex;gap:8px;margin-top:8px}.gb button{flex:1;padding:0;background:#1b1b1b;border:3px solid transparent;overflow:hidden;min-width:0}.gb img{width:100%;display:block}.gb button[aria-pressed=true]{border-color:#ffd60a}
+.gaya{border:0;margin:0 0 14px;padding:0;min-width:0}.gaya legend{font-size:13px;color:#b5b1a2;margin-bottom:6px;padding:0}.gaya div{display:flex;gap:6px}.gaya label{flex:1;text-align:center;font-weight:650;background:#1b1b1b;border:2px solid transparent;border-radius:10px;padding:8px 4px;cursor:pointer}.gaya label:hover{background:#262626}.gaya label.pilih{border-color:#ffd60a;background:#24220f;color:#ffd60a}.gaya label:focus-within{outline:2px solid #fff0a0;outline-offset:2px}.gaya input{position:absolute;opacity:0}#artigaya{margin:7px 0 0;min-height:36px}
+.ruang{flex:1}.gulir{overflow:auto;flex:1;min-height:0}
+@media (prefers-reduced-motion:reduce){#isi{transition:none}}
+&lt;/style&gt;
+&lt;section id=&quot;siap&quot;&gt;
+  &lt;h1 class=&quot;merek&quot;&gt;DUMBPOD&lt;/h1&gt;&lt;p&gt;Masukin satu folder, kelar. Nggak perlu mikir.&lt;/p&gt;
+  &lt;fieldset class=&quot;gaya&quot;&gt;&lt;legend&gt;Gaya&lt;/legend&gt;&lt;div&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;calm&quot; checked data-arti=&quot;Kayak PutBal. Tenang, tapi sahut-sahutannya tetap hidup.&quot;&gt;Calm&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;serius&quot; data-arti=&quot;Kayak Endgame-nya Gita Wirjawan. Jarang pindah kamera, fokus ke isi.&quot;&gt;Serius&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;rame&quot; data-arti=&quot;Kayak podcast Deddy Corbuzier atau Vindes. Cepat pindah, reaksi ikut kelihatan.&quot;&gt;Rame&lt;/label&gt;&lt;/div&gt;
+    &lt;p class=&quot;kecil&quot; id=&quot;artigaya&quot;&gt;&lt;/p&gt;
+  &lt;/fieldset&gt;
+  &lt;button id=&quot;taruh&quot;&gt;&lt;b&gt;Pilih folder podcast&lt;/b&gt;&lt;span&gt;Isinya video semua kamera dan rekaman mic, dari satu episode&lt;/span&gt;&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;jalan&quot; hidden&gt;
+  &lt;h1 id=&quot;lk&quot; role=&quot;status&quot;&gt;Mulai…&lt;/h1&gt;&lt;div id=&quot;bar&quot;&gt;&lt;div id=&quot;isi&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot; id=&quot;ket&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;folder&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot;&gt;Boleh sambil ngedit yang lain. Jangan cabut hardisk atau tutup laptop.&lt;/p&gt;&lt;button class=&quot;biasa&quot; id=&quot;stop&quot;&gt;Berhenti&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;beres&quot; hidden&gt;
+  &lt;h1&gt;Sudah tersusun&lt;/h1&gt;&lt;p id=&quot;ring&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;cekt&quot;&gt;&lt;/p&gt;&lt;ul id=&quot;cek&quot;&gt;&lt;/ul&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;masuk&quot;&gt;Masukkan ke timeline&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;lagi&quot;&gt;Coba gaya atau folder lain&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;ragu&quot; hidden&gt;
+  &lt;h1&gt;Bantu sebentar, ini suara siapa?&lt;/h1&gt;&lt;p&gt;Putar suaranya, lalu klik orangnya.&lt;/p&gt;&lt;div id=&quot;tq&quot; class=&quot;gulir&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;lanjut&quot;&gt;Lanjut&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;salah&quot; hidden&gt;
+  &lt;h1 id=&quot;sj&quot;&gt;Belum bisa disusun&lt;/h1&gt;&lt;p id=&quot;st&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;ulang&quot;&gt;Coba lagi&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;ganti&quot;&gt;Pilih folder lain&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;log&quot;&gt;Lihat catatan&lt;/button&gt;
+&lt;/section&gt;
+&lt;script&gt;
+// Premiere + Node tiruan, hanya untuk melihat panel di browser. ?mode=siap|jalan|beres|ragu|salah
+var MODE=&#x27;beres&#x27;,LOGS={jalan:&#x27;@@{&quot;langkah&quot;:&quot;teks&quot;,&quot;teks&quot;:&quot;Mendengarkan obrolan&quot;,&quot;persen&quot;:42}\n&#x27;,
+beres:&#x27;@@{&quot;selesai&quot;:{&quot;menit&quot;:72.5,&quot;potongan&quot;:291,&quot;persen&quot;:{&quot;WIDE&quot;:20,&quot;TAMU&quot;:49,&quot;HOST&quot;:31},&quot;cek&quot;:[[2046,&quot;selaan tamu: bisa jadi&quot;],[4333,&quot;selaan tamu: tanggal 27&quot;]],&quot;xml&quot;:&quot;/x.xml&quot;,&quot;sequence&quot;:&quot;PutBal - SUSUN v1&quot;},&quot;persen&quot;:100}\n&#x27;,
+ragu:&#x27;@@{&quot;tanya&quot;:{&quot;wide&quot;:0,&quot;kamera&quot;:[{&quot;id&quot;:0,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:true},{&quot;id&quot;:1,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false},{&quot;id&quot;:2,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false}],&quot;mic&quot;:[{&quot;id&quot;:0,&quot;suara&quot;:&quot;a.wav&quot;},{&quot;id&quot;:1,&quot;suara&quot;:&quot;a.wav&quot;}]}}\n&#x27;,
+salah:&#x27;@@{&quot;masalah&quot;:&quot;Aku nggak nemu rekaman mic per orang di folder ini. Masukkan file mic-nya (misalnya TRACK01.WAV dan TRACK02.WAV) ke folder yang sama dengan videonya, lalu coba lagi.&quot;}\n&#x27;};
+window.PANGGIL=[];var Buffer={alloc:function(n){return {t:&#x27;&#x27;,toString:function(){return this.t}}}},process={pid:1,kill:function(p,s){PANGGIL.push([&#x27;kill&#x27;,p,s])}};
+function require(n){return {fs:{existsSync:function(){return MODE!==&#x27;pasang&#x27;},writeFileSync:function(a,b){PANGGIL.push([&#x27;tulis&#x27;,a,b])},openSync:function(){return 1},closeSync:function(){},fstatSync:function(){return {size:(LOGS[MODE]||&#x27;&#x27;).length}},readSync:function(fd,b){b.t=LOGS[MODE]||&#x27;&#x27;;return b.t.length},readFileSync:function(){if(MODE===&#x27;siap&#x27;||MODE===&#x27;pasang&#x27;)throw 1;return JSON.stringify({pid:9,folder:&#x27;/Volumes/HARDISK/Podcast/Episode 8&#x27;,mulai:Date.now()-5e5,project:&#x27;/a.prproj&#x27;})}},
+path:{join:function(){return [].join.call(arguments,&#x27;/&#x27;)},basename:function(p){return p.split(&#x27;/&#x27;).pop()},dirname:function(p){return p}},os:{homedir:function(){return &#x27;/h&#x27;},tmpdir:function(){return &#x27;/t&#x27;}},child_process:{spawn:function(a,b){PANGGIL.push([&#x27;spawn&#x27;,a,b]);return {pid:9,unref:function(){},on:function(){}}}}}[n]}
+window.cep={fs:{showOpenDialogEx:function(){return {data:[&#x27;/Volumes/HARDISK/Episode 8&#x27;]}}}};
+&lt;/script&gt;&lt;script&gt;var SystemPath={EXTENSION:1};function CSInterface(){this.getSystemPath=function(){return &#x27;/ext&#x27;};this.evalScript=function(s,f){PANGGIL.push([&#x27;ps&#x27;,s]);f(/project/.test(s)?&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;/a.prproj&quot;}&#x27;:&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;PutBal&quot;}&#x27;)}}&lt;/script&gt;&lt;script&gt;(function () {
+  var fs = require(&#x27;fs&#x27;), path = require(&#x27;path&#x27;), os = require(&#x27;os&#x27;), cp = require(&#x27;child_process&#x27;), cs = new CSInterface();
+  var WIN = process.platform === &#x27;win32&#x27;, PASANG = WIN ? &#x27;PASANG.bat&#x27; : &#x27;PASANG.command&#x27;;
+  var DATA = WIN ? path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), &#x27;AppData/Local&#x27;), &#x27;DUMBPOD&#x27;) : path.join(os.homedir(), &#x27;Library/Application Support/DUMBPOD&#x27;);
+  var PY = path.join(DATA, WIN ? &#x27;venv/Scripts/pythonw.exe&#x27; : &#x27;venv/bin/python&#x27;), LOG = path.join(DATA, &#x27;catatan.txt&#x27;), ST = path.join(DATA, &#x27;panel.json&#x27;);
+  var MESIN = path.join(cs.getSystemPath(SystemPath.EXTENSION), &#x27;mesin/dumbpod.py&#x27;), $ = function (i) { return document.getElementById(i); };
+  var S = null, baca = 0, sisa = &#x27;&#x27;, jam = null, hasil = null;
+  function lihat(n) { [&#x27;siap&#x27;, &#x27;jalan&#x27;, &#x27;beres&#x27;, &#x27;ragu&#x27;, &#x27;salah&#x27;].forEach(function (x) { $(x).hidden = x !== n; }); }
+  function simpan() { try { fs.writeFileSync(ST, JSON.stringify(S)); } catch (e) {} }
+  function ps(fn, a) { return new Promise(function (ok) { cs.evalScript(&#x27;DUMBPOD.&#x27; + fn + &#x27;(&#x27; + (a || []).map(function (x) { return JSON.stringify(x).replace(/[\u007f-\uffff]/g, function (c) { return &#x27;\\u&#x27; + (&#x27;0000&#x27; + c.charCodeAt(0).toString(16)).slice(-4); }); }).join(&#x27;,&#x27;) + &#x27;)&#x27;, function (r) { try { ok(JSON.parse(r)); } catch (e) { ok({ ok: false, data: &#x27;Premiere tidak menjawab. Coba sekali lagi.&#x27; }); } }); }); }
+  function hidup(p) { try { process.kill(p, 0); return true; } catch (e) { return false; } }
+  function salah(t, j) { berhentiPantau(); $(&#x27;sj&#x27;).textContent = j || &#x27;Belum bisa disusun&#x27;; $(&#x27;st&#x27;).textContent = t; lihat(&#x27;salah&#x27;); if (S) { S.pid = 0; simpan(); } }
+  function kurang() {
+    var P = [[PY, &#x27;mesin&#x27;], [path.join(DATA, &#x27;model/whisper&#x27;, WIN ? &#x27;model.bin&#x27; : &#x27;weights.safetensors&#x27;), &#x27;telinga (transkrip)&#x27;], [path.join(DATA, &#x27;model/ast/model.safetensors&#x27;), &#x27;pendeteksi ketawa&#x27;], [path.join(DATA, &#x27;model/face_landmarker.task&#x27;), &#x27;pengenal wajah&#x27;]];
+    return P.filter(function (x) { return !fs.existsSync(x[0]); }).map(function (x) { return x[1]; });
+  }
+  function mulai(folder, jawab) {
+    var k = kurang(); if (k.length) return salah(&#x27;Yang belum ada: &#x27; + k.join(&#x27;, &#x27;) + &#x27;. Buka file &#x27; + PASANG + &#x27; dulu, cukup sekali.&#x27;, &#x27;DUMBPOD belum selesai dipasang&#x27;);
+    var a = [&#x27;-u&#x27;, MESIN, folder, &#x27;--gaya&#x27;, document.querySelector(&#x27;[name=gaya]:checked&#x27;).value];
+    if (jawab) { var f = path.join(DATA, &#x27;jawab.json&#x27;); fs.writeFileSync(f, JSON.stringify(jawab)); a.push(&#x27;--jawab&#x27;, f); }
+    ps(&#x27;project&#x27;).then(function (r) {
+      var fd = fs.openSync(LOG, &#x27;w&#x27;), env = {}, p;
+      if (WIN) { Object.keys(process.env).forEach(function (k) { if (!/^PYTHON/i.test(k)) env[k] = process.env[k]; }); env.PYTHONUTF8 = &#x27;1&#x27;; p = cp.spawn(PY, a.concat(&#x27;--catatan&#x27;, LOG), { detached: true, stdio: &#x27;ignore&#x27;, windowsHide: true, env: env }); }      // pythonw = tanpa jendela hitam, catatan ditulis mesinnya sendiri
+      else p = cp.spawn(PY, a, { detached: true, stdio: [&#x27;ignore&#x27;, fd, fd], env: { HOME: os.homedir(), PATH: &#x27;/usr/bin:/bin:/usr/sbin:/sbin&#x27;, LANG: &#x27;en_US.UTF-8&#x27;, TMPDIR: os.tmpdir() } });
+      p.on(&#x27;error&#x27;, function (e) { salah(&#x27;Mesinnya nggak bisa dijalankan. Buka &#x27; + PASANG + &#x27; sekali lagi. (&#x27; + e.message + &#x27;)&#x27;); });
+      fs.closeSync(fd); p.unref(); S = { pid: p.pid, folder: folder, mulai: Date.now(), project: r.ok ? r.data : &#x27;&#x27;, masuk: false }; simpan(); pantau();
+    });
+  }
+  function berhentiPantau() { clearInterval(jam); jam = null; }
+  function pantau() { berhentiPantau(); baca = 0; sisa = &#x27;&#x27;; hasil = null; $(&#x27;lk&#x27;).textContent = &#x27;Mulai…&#x27;; $(&#x27;isi&#x27;).style.width = &#x27;0&#x27;; $(&#x27;ket&#x27;).textContent = &#x27;&#x27;; $(&#x27;folder&#x27;).textContent = path.basename(S.folder); lihat(&#x27;jalan&#x27;); jam = setInterval(tik, 700); tik(); }
+  function url(p) { return encodeURI((WIN ? &#x27;file:///&#x27; : &#x27;file://&#x27;) + p.replace(/\\/g, &#x27;/&#x27;)).replace(/#/g, &#x27;%23&#x27;); }
+  function menit(ms) { var m = Math.max(1, Math.round(ms / 60000)); return m + &#x27; menit&#x27;; }
+  function tik() {
+    var mati = !hidup(S.pid), b; try { var fd = fs.openSync(LOG, &#x27;r&#x27;), n = fs.fstatSync(fd).size - baca; b = Buffer.alloc(Math.max(0, n)); if (n &gt; 0) baca += fs.readSync(fd, b, 0, n, baca); fs.closeSync(fd); } catch (e) { b = Buffer.alloc(0); }
+    var L = (sisa + b.toString(&#x27;utf8&#x27;)).split(&#x27;\n&#x27;), akhir = null; sisa = L.pop();
+    L.forEach(function (l) { if (l.slice(0, 2) !== &#x27;@@&#x27;) return; var j; try { j = JSON.parse(l.slice(2)); } catch (e) { return; }
+      if (j.langkah) { $(&#x27;lk&#x27;).textContent = j.teks; $(&#x27;isi&#x27;).style.width = j.persen + &#x27;%&#x27;; var t = Date.now() - S.mulai; $(&#x27;ket&#x27;).textContent = j.persen + &#x27;%, sudah &#x27; + menit(t) + (j.persen &gt; 14 ? &#x27;, kira-kira &#x27; + menit(t * (100 - j.persen) / j.persen) + &#x27; lagi&#x27; : &#x27;&#x27;); }
+      if (j.selesai || j.masalah || j.tanya) akhir = j; });
+    if (akhir) { berhentiPantau(); if (akhir.masalah) return salah(akhir.masalah); if (akhir.tanya) return ragu(akhir.tanya); return beres(akhir.selesai); }
+    if (mati) salah(&#x27;Prosesnya berhenti sebelum selesai. Klik Coba lagi, nanti lanjut dari langkah terakhir.&#x27;);
+  }
+  function tc(s) { var m = Math.floor(s / 60), d = Math.floor(s % 60); return m + &#x27;:&#x27; + (d &lt; 10 ? &#x27;0&#x27; : &#x27;&#x27;) + d; }
+  function beres(r) {
+    hasil = r; S.pid = 0; simpan();
+    $(&#x27;ring&#x27;).textContent = String(r.menit).replace(&#x27;.&#x27;, &#x27;,&#x27;) + &#x27; menit, &#x27; + r.potongan + &#x27; potongan. Wide &#x27; + (r.persen.WIDE || 0) + &#x27;% dari video.&#x27;;
+    $(&#x27;cekt&#x27;).textContent = r.cek.length ? &#x27;Tonton dulu bagian ini (ada marker CEK di timeline):&#x27; : &#x27;Tetap tonton sekali sebelum upload.&#x27;;
+    var u = $(&#x27;cek&#x27;); u.textContent = &#x27;&#x27;; r.cek.forEach(function (c) { var li = document.createElement(&#x27;li&#x27;), b = document.createElement(&#x27;b&#x27;); b.textContent = tc(c[0]); li.appendChild(b); li.appendChild(document.createTextNode(c[1])); u.appendChild(li); });
+    lihat(&#x27;beres&#x27;); tombol(S.masuk);
+    if (!S.masuk) ps(&#x27;project&#x27;).then(function (p) { if (p.ok &amp;&amp; p.data &amp;&amp; p.data === S.project) masukkan(); });      // project masih sama -&gt; langsung masuk timeline
+  }
+  function tombol(sudah) { $(&#x27;masuk&#x27;).textContent = sudah ? &#x27;Masukkan sekali lagi&#x27; : &#x27;Masukkan ke timeline&#x27;; $(&#x27;masuk&#x27;).className = sudah ? &#x27;biasa&#x27; : &#x27;utama&#x27;; }
+  function masukkan() {
+    $(&#x27;masuk&#x27;).disabled = true; $(&#x27;masuk&#x27;).textContent = &#x27;Sedang dimasukkan…&#x27;;
+    return ps(&#x27;masukkan&#x27;, [hasil.xml, hasil.sequence]).then(function (r) { $(&#x27;masuk&#x27;).disabled = false; S.masuk = S.masuk || r.ok; simpan(); tombol(S.masuk); if (!r.ok) $(&#x27;cekt&#x27;).textContent = r.data; });
+  }
+  function ragu(T) {
+    var q = $(&#x27;tq&#x27;), pilih = {}; q.textContent = &#x27;&#x27;; S.pid = 0; simpan(); $(&#x27;lanjut&#x27;).disabled = true;
+    T.mic.forEach(function (m, n) {
+      var d = document.createElement(&#x27;div&#x27;), a = document.createElement(&#x27;audio&#x27;), g = document.createElement(&#x27;div&#x27;); d.className = &#x27;orang&#x27;; g.className = &#x27;gb&#x27;; a.controls = true; a.style.width = &#x27;100%&#x27;; a.src = url(m.suara); a.setAttribute(&#x27;aria-label&#x27;, &#x27;Suara &#x27; + (n + 1));
+      T.kamera.filter(function (k) { return !k.wide; }).forEach(function (k) { var b = document.createElement(&#x27;button&#x27;), i = document.createElement(&#x27;img&#x27;); i.src = url(k.gambar) + &#x27;?&#x27; + Date.now(); i.alt = &#x27;Kamera &#x27; + (k.id + 1); b.setAttribute(&#x27;aria-pressed&#x27;, &#x27;false&#x27;); b.appendChild(i);
+        b.onclick = function () { pilih[m.id] = k.id; [].forEach.call(g.children, function (x) { x.setAttribute(&#x27;aria-pressed&#x27;, String(x === b)); }); $(&#x27;lanjut&#x27;).disabled = Object.keys(pilih).length &lt; T.mic.length; }; g.appendChild(b); });
+      d.appendChild(a); d.appendChild(g); q.appendChild(d);
+    });
+    $(&#x27;lanjut&#x27;).onclick = function () { var P = {}; Object.keys(pilih).forEach(function (m) { (P[pilih[m]] = P[pilih[m]] || []).push(Number(m)); }); mulai(S.folder, { wide: T.wide, punya: P, yakin: 1 }); };
+    lihat(&#x27;ragu&#x27;);
+  }
+  // jendela mulai dari: folder terakhir -&gt; folder project Premiere -&gt; hardisk luar -&gt; rumah (jangan kosong: Premiere melemparnya ke Documents)
+  function awalFolder(proj) {
+    proj = (proj || &#x27;&#x27;).replace(/^\\\\\?\\/, &#x27;&#x27;);      // Premiere Windows: \\?\C:\...
+    var L = [S &amp;&amp; S.folder ? path.dirname(S.folder) : &#x27;&#x27;, proj ? path.dirname(proj) : &#x27;&#x27;];
+    if (!WIN) try { if (fs.readdirSync(&#x27;/Volumes&#x27;).some(function (v) { return v[0] !== &#x27;.&#x27; &amp;&amp; !fs.lstatSync(&#x27;/Volumes/&#x27; + v).isSymbolicLink(); })) L.push(&#x27;/Volumes&#x27;); } catch (e) {}
+    return L.concat(os.homedir()).filter(function (p) { return p &amp;&amp; fs.existsSync(p); })[0];
+  }
+  function pilihFolder() {
+    ps(&#x27;project&#x27;).then(function (p) {
+      var r = window.cep.fs.showOpenDialogEx(false, true, &#x27;Pilih folder podcast&#x27;, awalFolder(p.ok ? p.data : &#x27;&#x27;)), f = r &amp;&amp; r.data &amp;&amp; r.data[0]; if (!f) return;
+      if (/^file:/.test(f)) f = decodeURIComponent(f.replace(WIN ? /^file:\/\/(localhost)?\// : /^file:\/\/(localhost)?/, &#x27;&#x27;)); else if (!fs.existsSync(f)) { try { f = decodeURIComponent(f); } catch (e) {} }
+      mulai(f);
+    });
+  }
+  $(&#x27;taruh&#x27;).onclick = pilihFolder; $(&#x27;ganti&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;lagi&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;masuk&#x27;).onclick = masukkan;
+  $(&#x27;ulang&#x27;).onclick = function () { if (S &amp;&amp; S.folder) mulai(S.folder); else lihat(&#x27;siap&#x27;); }; $(&#x27;log&#x27;).onclick = function () { if (WIN) cp.spawn(&#x27;notepad.exe&#x27;, [LOG]); else cp.spawn(&#x27;/usr/bin/open&#x27;, [&#x27;-a&#x27;, &#x27;TextEdit&#x27;, LOG]); };
+  $(&#x27;stop&#x27;).onclick = function () { berhentiPantau(); try { if (WIN) cp.spawnSync(&#x27;taskkill&#x27;, [&#x27;/PID&#x27;, String(S.pid), &#x27;/T&#x27;, &#x27;/F&#x27;], { windowsHide: true }); else process.kill(-S.pid, &#x27;SIGTERM&#x27;); } catch (e) {} S.pid = 0; simpan(); lihat(&#x27;siap&#x27;); };
+  document.body.addEventListener(&#x27;dragover&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;masuk&#x27;; }); document.body.addEventListener(&#x27;dragleave&#x27;, function () { $(&#x27;taruh&#x27;).className = &#x27;&#x27;; });
+  document.body.addEventListener(&#x27;drop&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;&#x27;; var f = e.dataTransfer.files[0]; if ($(&#x27;siap&#x27;).hidden || !f) return; if (f.path &amp;&amp; fs.existsSync(f.path) &amp;&amp; fs.statSync(f.path).isDirectory()) mulai(f.path); });
+  function arti() { [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { r.parentNode.className = r.checked ? &#x27;pilih&#x27; : &#x27;&#x27;; }); $(&#x27;artigaya&#x27;).textContent = document.querySelector(&#x27;[name=gaya]:checked&#x27;).getAttribute(&#x27;data-arti&#x27;); }
+  [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { if (r.value === ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).getItem(&#x27;gaya&#x27;)) r.checked = true; r.onchange = function () { ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).setItem(&#x27;gaya&#x27;, r.value); arti(); }; }); arti();
+  try { S = JSON.parse(fs.readFileSync(ST, &#x27;utf8&#x27;)); } catch (e) {}
+  if (S &amp;&amp; S.pid) pantau();           // panel ditutup di tengah jalan: sambung lagi
+})();
+&lt;/script&gt;&lt;/html&gt;
+"></iframe><iframe style="width:320px;height:410px;border:0" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;id&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;DUMBPOD&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;padding:18px;background:#121212;color:#f5f3ea;font:14px/1.5 -apple-system,&quot;Segoe UI&quot;,sans-serif;display:flex;flex-direction:column}
+section{flex:1;min-height:0;display:flex;flex-direction:column}
+h1.merek{font-size:30px;font-weight:900;letter-spacing:-1px;color:#ffd60a;margin:0}
+h1{font-size:19px;line-height:1.3;font-weight:650;margin:0 0 6px}p{margin:0 0 12px;color:#b5b1a2}
+button{font:inherit;color:inherit;border:0;border-radius:10px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.utama{background:#ffd60a;color:#151200;font-weight:650;padding:13px 16px;width:100%}.utama:hover{background:#ffe34d}
+.biasa{background:#2b2b2b;padding:10px 14px;width:100%;margin-top:8px}.biasa:hover{background:#3a3a3a}
+:focus-visible{outline:2px solid #fff0a0;outline-offset:2px}
+#taruh{flex:1;min-height:110px;max-height:260px;background:#1b1b1b;border:2px dashed #6b6020;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
+#taruh:hover,#taruh.masuk{border-color:#ffd60a;background:#24220f}#taruh b{font-size:17px}#taruh span{color:#b5b1a2;font-size:13px;margin-top:4px}
+#bar{height:10px;border-radius:9px;background:#2b2b2b;overflow:hidden;margin:6px 0 8px}#isi{height:100%;width:0;background:#ffd60a;border-radius:9px;transition:width .5s}
+.kecil{font-size:13px;color:#b5b1a2}#folder{overflow-wrap:anywhere}
+ul{list-style:none;padding:0;margin:0 0 14px;overflow:auto}li{padding:7px 0;border-top:1px solid #2b2b2b;font-size:13px;overflow-wrap:anywhere}li b{color:#ffe34d;font-variant-numeric:tabular-nums;margin-right:6px}
+.orang{margin:0 0 16px}.gb{display:flex;gap:8px;margin-top:8px}.gb button{flex:1;padding:0;background:#1b1b1b;border:3px solid transparent;overflow:hidden;min-width:0}.gb img{width:100%;display:block}.gb button[aria-pressed=true]{border-color:#ffd60a}
+.gaya{border:0;margin:0 0 14px;padding:0;min-width:0}.gaya legend{font-size:13px;color:#b5b1a2;margin-bottom:6px;padding:0}.gaya div{display:flex;gap:6px}.gaya label{flex:1;text-align:center;font-weight:650;background:#1b1b1b;border:2px solid transparent;border-radius:10px;padding:8px 4px;cursor:pointer}.gaya label:hover{background:#262626}.gaya label.pilih{border-color:#ffd60a;background:#24220f;color:#ffd60a}.gaya label:focus-within{outline:2px solid #fff0a0;outline-offset:2px}.gaya input{position:absolute;opacity:0}#artigaya{margin:7px 0 0;min-height:36px}
+.ruang{flex:1}.gulir{overflow:auto;flex:1;min-height:0}
+@media (prefers-reduced-motion:reduce){#isi{transition:none}}
+&lt;/style&gt;
+&lt;section id=&quot;siap&quot;&gt;
+  &lt;h1 class=&quot;merek&quot;&gt;DUMBPOD&lt;/h1&gt;&lt;p&gt;Masukin satu folder, kelar. Nggak perlu mikir.&lt;/p&gt;
+  &lt;fieldset class=&quot;gaya&quot;&gt;&lt;legend&gt;Gaya&lt;/legend&gt;&lt;div&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;calm&quot; checked data-arti=&quot;Kayak PutBal. Tenang, tapi sahut-sahutannya tetap hidup.&quot;&gt;Calm&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;serius&quot; data-arti=&quot;Kayak Endgame-nya Gita Wirjawan. Jarang pindah kamera, fokus ke isi.&quot;&gt;Serius&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;rame&quot; data-arti=&quot;Kayak podcast Deddy Corbuzier atau Vindes. Cepat pindah, reaksi ikut kelihatan.&quot;&gt;Rame&lt;/label&gt;&lt;/div&gt;
+    &lt;p class=&quot;kecil&quot; id=&quot;artigaya&quot;&gt;&lt;/p&gt;
+  &lt;/fieldset&gt;
+  &lt;button id=&quot;taruh&quot;&gt;&lt;b&gt;Pilih folder podcast&lt;/b&gt;&lt;span&gt;Isinya video semua kamera dan rekaman mic, dari satu episode&lt;/span&gt;&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;jalan&quot; hidden&gt;
+  &lt;h1 id=&quot;lk&quot; role=&quot;status&quot;&gt;Mulai…&lt;/h1&gt;&lt;div id=&quot;bar&quot;&gt;&lt;div id=&quot;isi&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot; id=&quot;ket&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;folder&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot;&gt;Boleh sambil ngedit yang lain. Jangan cabut hardisk atau tutup laptop.&lt;/p&gt;&lt;button class=&quot;biasa&quot; id=&quot;stop&quot;&gt;Berhenti&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;beres&quot; hidden&gt;
+  &lt;h1&gt;Sudah tersusun&lt;/h1&gt;&lt;p id=&quot;ring&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;cekt&quot;&gt;&lt;/p&gt;&lt;ul id=&quot;cek&quot;&gt;&lt;/ul&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;masuk&quot;&gt;Masukkan ke timeline&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;lagi&quot;&gt;Coba gaya atau folder lain&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;ragu&quot; hidden&gt;
+  &lt;h1&gt;Bantu sebentar, ini suara siapa?&lt;/h1&gt;&lt;p&gt;Putar suaranya, lalu klik orangnya.&lt;/p&gt;&lt;div id=&quot;tq&quot; class=&quot;gulir&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;lanjut&quot;&gt;Lanjut&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;salah&quot; hidden&gt;
+  &lt;h1 id=&quot;sj&quot;&gt;Belum bisa disusun&lt;/h1&gt;&lt;p id=&quot;st&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;ulang&quot;&gt;Coba lagi&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;ganti&quot;&gt;Pilih folder lain&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;log&quot;&gt;Lihat catatan&lt;/button&gt;
+&lt;/section&gt;
+&lt;script&gt;
+// Premiere + Node tiruan, hanya untuk melihat panel di browser. ?mode=siap|jalan|beres|ragu|salah
+var MODE=&#x27;ragu&#x27;,LOGS={jalan:&#x27;@@{&quot;langkah&quot;:&quot;teks&quot;,&quot;teks&quot;:&quot;Mendengarkan obrolan&quot;,&quot;persen&quot;:42}\n&#x27;,
+beres:&#x27;@@{&quot;selesai&quot;:{&quot;menit&quot;:72.5,&quot;potongan&quot;:291,&quot;persen&quot;:{&quot;WIDE&quot;:20,&quot;TAMU&quot;:49,&quot;HOST&quot;:31},&quot;cek&quot;:[[2046,&quot;selaan tamu: bisa jadi&quot;],[4333,&quot;selaan tamu: tanggal 27&quot;]],&quot;xml&quot;:&quot;/x.xml&quot;,&quot;sequence&quot;:&quot;PutBal - SUSUN v1&quot;},&quot;persen&quot;:100}\n&#x27;,
+ragu:&#x27;@@{&quot;tanya&quot;:{&quot;wide&quot;:0,&quot;kamera&quot;:[{&quot;id&quot;:0,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:true},{&quot;id&quot;:1,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false},{&quot;id&quot;:2,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false}],&quot;mic&quot;:[{&quot;id&quot;:0,&quot;suara&quot;:&quot;a.wav&quot;},{&quot;id&quot;:1,&quot;suara&quot;:&quot;a.wav&quot;}]}}\n&#x27;,
+salah:&#x27;@@{&quot;masalah&quot;:&quot;Aku nggak nemu rekaman mic per orang di folder ini. Masukkan file mic-nya (misalnya TRACK01.WAV dan TRACK02.WAV) ke folder yang sama dengan videonya, lalu coba lagi.&quot;}\n&#x27;};
+window.PANGGIL=[];var Buffer={alloc:function(n){return {t:&#x27;&#x27;,toString:function(){return this.t}}}},process={pid:1,kill:function(p,s){PANGGIL.push([&#x27;kill&#x27;,p,s])}};
+function require(n){return {fs:{existsSync:function(){return MODE!==&#x27;pasang&#x27;},writeFileSync:function(a,b){PANGGIL.push([&#x27;tulis&#x27;,a,b])},openSync:function(){return 1},closeSync:function(){},fstatSync:function(){return {size:(LOGS[MODE]||&#x27;&#x27;).length}},readSync:function(fd,b){b.t=LOGS[MODE]||&#x27;&#x27;;return b.t.length},readFileSync:function(){if(MODE===&#x27;siap&#x27;||MODE===&#x27;pasang&#x27;)throw 1;return JSON.stringify({pid:9,folder:&#x27;/Volumes/HARDISK/Podcast/Episode 8&#x27;,mulai:Date.now()-5e5,project:&#x27;/a.prproj&#x27;})}},
+path:{join:function(){return [].join.call(arguments,&#x27;/&#x27;)},basename:function(p){return p.split(&#x27;/&#x27;).pop()},dirname:function(p){return p}},os:{homedir:function(){return &#x27;/h&#x27;},tmpdir:function(){return &#x27;/t&#x27;}},child_process:{spawn:function(a,b){PANGGIL.push([&#x27;spawn&#x27;,a,b]);return {pid:9,unref:function(){},on:function(){}}}}}[n]}
+window.cep={fs:{showOpenDialogEx:function(){return {data:[&#x27;/Volumes/HARDISK/Episode 8&#x27;]}}}};
+&lt;/script&gt;&lt;script&gt;var SystemPath={EXTENSION:1};function CSInterface(){this.getSystemPath=function(){return &#x27;/ext&#x27;};this.evalScript=function(s,f){PANGGIL.push([&#x27;ps&#x27;,s]);f(/project/.test(s)?&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;/a.prproj&quot;}&#x27;:&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;PutBal&quot;}&#x27;)}}&lt;/script&gt;&lt;script&gt;(function () {
+  var fs = require(&#x27;fs&#x27;), path = require(&#x27;path&#x27;), os = require(&#x27;os&#x27;), cp = require(&#x27;child_process&#x27;), cs = new CSInterface();
+  var WIN = process.platform === &#x27;win32&#x27;, PASANG = WIN ? &#x27;PASANG.bat&#x27; : &#x27;PASANG.command&#x27;;
+  var DATA = WIN ? path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), &#x27;AppData/Local&#x27;), &#x27;DUMBPOD&#x27;) : path.join(os.homedir(), &#x27;Library/Application Support/DUMBPOD&#x27;);
+  var PY = path.join(DATA, WIN ? &#x27;venv/Scripts/pythonw.exe&#x27; : &#x27;venv/bin/python&#x27;), LOG = path.join(DATA, &#x27;catatan.txt&#x27;), ST = path.join(DATA, &#x27;panel.json&#x27;);
+  var MESIN = path.join(cs.getSystemPath(SystemPath.EXTENSION), &#x27;mesin/dumbpod.py&#x27;), $ = function (i) { return document.getElementById(i); };
+  var S = null, baca = 0, sisa = &#x27;&#x27;, jam = null, hasil = null;
+  function lihat(n) { [&#x27;siap&#x27;, &#x27;jalan&#x27;, &#x27;beres&#x27;, &#x27;ragu&#x27;, &#x27;salah&#x27;].forEach(function (x) { $(x).hidden = x !== n; }); }
+  function simpan() { try { fs.writeFileSync(ST, JSON.stringify(S)); } catch (e) {} }
+  function ps(fn, a) { return new Promise(function (ok) { cs.evalScript(&#x27;DUMBPOD.&#x27; + fn + &#x27;(&#x27; + (a || []).map(function (x) { return JSON.stringify(x).replace(/[\u007f-\uffff]/g, function (c) { return &#x27;\\u&#x27; + (&#x27;0000&#x27; + c.charCodeAt(0).toString(16)).slice(-4); }); }).join(&#x27;,&#x27;) + &#x27;)&#x27;, function (r) { try { ok(JSON.parse(r)); } catch (e) { ok({ ok: false, data: &#x27;Premiere tidak menjawab. Coba sekali lagi.&#x27; }); } }); }); }
+  function hidup(p) { try { process.kill(p, 0); return true; } catch (e) { return false; } }
+  function salah(t, j) { berhentiPantau(); $(&#x27;sj&#x27;).textContent = j || &#x27;Belum bisa disusun&#x27;; $(&#x27;st&#x27;).textContent = t; lihat(&#x27;salah&#x27;); if (S) { S.pid = 0; simpan(); } }
+  function kurang() {
+    var P = [[PY, &#x27;mesin&#x27;], [path.join(DATA, &#x27;model/whisper&#x27;, WIN ? &#x27;model.bin&#x27; : &#x27;weights.safetensors&#x27;), &#x27;telinga (transkrip)&#x27;], [path.join(DATA, &#x27;model/ast/model.safetensors&#x27;), &#x27;pendeteksi ketawa&#x27;], [path.join(DATA, &#x27;model/face_landmarker.task&#x27;), &#x27;pengenal wajah&#x27;]];
+    return P.filter(function (x) { return !fs.existsSync(x[0]); }).map(function (x) { return x[1]; });
+  }
+  function mulai(folder, jawab) {
+    var k = kurang(); if (k.length) return salah(&#x27;Yang belum ada: &#x27; + k.join(&#x27;, &#x27;) + &#x27;. Buka file &#x27; + PASANG + &#x27; dulu, cukup sekali.&#x27;, &#x27;DUMBPOD belum selesai dipasang&#x27;);
+    var a = [&#x27;-u&#x27;, MESIN, folder, &#x27;--gaya&#x27;, document.querySelector(&#x27;[name=gaya]:checked&#x27;).value];
+    if (jawab) { var f = path.join(DATA, &#x27;jawab.json&#x27;); fs.writeFileSync(f, JSON.stringify(jawab)); a.push(&#x27;--jawab&#x27;, f); }
+    ps(&#x27;project&#x27;).then(function (r) {
+      var fd = fs.openSync(LOG, &#x27;w&#x27;), env = {}, p;
+      if (WIN) { Object.keys(process.env).forEach(function (k) { if (!/^PYTHON/i.test(k)) env[k] = process.env[k]; }); env.PYTHONUTF8 = &#x27;1&#x27;; p = cp.spawn(PY, a.concat(&#x27;--catatan&#x27;, LOG), { detached: true, stdio: &#x27;ignore&#x27;, windowsHide: true, env: env }); }      // pythonw = tanpa jendela hitam, catatan ditulis mesinnya sendiri
+      else p = cp.spawn(PY, a, { detached: true, stdio: [&#x27;ignore&#x27;, fd, fd], env: { HOME: os.homedir(), PATH: &#x27;/usr/bin:/bin:/usr/sbin:/sbin&#x27;, LANG: &#x27;en_US.UTF-8&#x27;, TMPDIR: os.tmpdir() } });
+      p.on(&#x27;error&#x27;, function (e) { salah(&#x27;Mesinnya nggak bisa dijalankan. Buka &#x27; + PASANG + &#x27; sekali lagi. (&#x27; + e.message + &#x27;)&#x27;); });
+      fs.closeSync(fd); p.unref(); S = { pid: p.pid, folder: folder, mulai: Date.now(), project: r.ok ? r.data : &#x27;&#x27;, masuk: false }; simpan(); pantau();
+    });
+  }
+  function berhentiPantau() { clearInterval(jam); jam = null; }
+  function pantau() { berhentiPantau(); baca = 0; sisa = &#x27;&#x27;; hasil = null; $(&#x27;lk&#x27;).textContent = &#x27;Mulai…&#x27;; $(&#x27;isi&#x27;).style.width = &#x27;0&#x27;; $(&#x27;ket&#x27;).textContent = &#x27;&#x27;; $(&#x27;folder&#x27;).textContent = path.basename(S.folder); lihat(&#x27;jalan&#x27;); jam = setInterval(tik, 700); tik(); }
+  function url(p) { return encodeURI((WIN ? &#x27;file:///&#x27; : &#x27;file://&#x27;) + p.replace(/\\/g, &#x27;/&#x27;)).replace(/#/g, &#x27;%23&#x27;); }
+  function menit(ms) { var m = Math.max(1, Math.round(ms / 60000)); return m + &#x27; menit&#x27;; }
+  function tik() {
+    var mati = !hidup(S.pid), b; try { var fd = fs.openSync(LOG, &#x27;r&#x27;), n = fs.fstatSync(fd).size - baca; b = Buffer.alloc(Math.max(0, n)); if (n &gt; 0) baca += fs.readSync(fd, b, 0, n, baca); fs.closeSync(fd); } catch (e) { b = Buffer.alloc(0); }
+    var L = (sisa + b.toString(&#x27;utf8&#x27;)).split(&#x27;\n&#x27;), akhir = null; sisa = L.pop();
+    L.forEach(function (l) { if (l.slice(0, 2) !== &#x27;@@&#x27;) return; var j; try { j = JSON.parse(l.slice(2)); } catch (e) { return; }
+      if (j.langkah) { $(&#x27;lk&#x27;).textContent = j.teks; $(&#x27;isi&#x27;).style.width = j.persen + &#x27;%&#x27;; var t = Date.now() - S.mulai; $(&#x27;ket&#x27;).textContent = j.persen + &#x27;%, sudah &#x27; + menit(t) + (j.persen &gt; 14 ? &#x27;, kira-kira &#x27; + menit(t * (100 - j.persen) / j.persen) + &#x27; lagi&#x27; : &#x27;&#x27;); }
+      if (j.selesai || j.masalah || j.tanya) akhir = j; });
+    if (akhir) { berhentiPantau(); if (akhir.masalah) return salah(akhir.masalah); if (akhir.tanya) return ragu(akhir.tanya); return beres(akhir.selesai); }
+    if (mati) salah(&#x27;Prosesnya berhenti sebelum selesai. Klik Coba lagi, nanti lanjut dari langkah terakhir.&#x27;);
+  }
+  function tc(s) { var m = Math.floor(s / 60), d = Math.floor(s % 60); return m + &#x27;:&#x27; + (d &lt; 10 ? &#x27;0&#x27; : &#x27;&#x27;) + d; }
+  function beres(r) {
+    hasil = r; S.pid = 0; simpan();
+    $(&#x27;ring&#x27;).textContent = String(r.menit).replace(&#x27;.&#x27;, &#x27;,&#x27;) + &#x27; menit, &#x27; + r.potongan + &#x27; potongan. Wide &#x27; + (r.persen.WIDE || 0) + &#x27;% dari video.&#x27;;
+    $(&#x27;cekt&#x27;).textContent = r.cek.length ? &#x27;Tonton dulu bagian ini (ada marker CEK di timeline):&#x27; : &#x27;Tetap tonton sekali sebelum upload.&#x27;;
+    var u = $(&#x27;cek&#x27;); u.textContent = &#x27;&#x27;; r.cek.forEach(function (c) { var li = document.createElement(&#x27;li&#x27;), b = document.createElement(&#x27;b&#x27;); b.textContent = tc(c[0]); li.appendChild(b); li.appendChild(document.createTextNode(c[1])); u.appendChild(li); });
+    lihat(&#x27;beres&#x27;); tombol(S.masuk);
+    if (!S.masuk) ps(&#x27;project&#x27;).then(function (p) { if (p.ok &amp;&amp; p.data &amp;&amp; p.data === S.project) masukkan(); });      // project masih sama -&gt; langsung masuk timeline
+  }
+  function tombol(sudah) { $(&#x27;masuk&#x27;).textContent = sudah ? &#x27;Masukkan sekali lagi&#x27; : &#x27;Masukkan ke timeline&#x27;; $(&#x27;masuk&#x27;).className = sudah ? &#x27;biasa&#x27; : &#x27;utama&#x27;; }
+  function masukkan() {
+    $(&#x27;masuk&#x27;).disabled = true; $(&#x27;masuk&#x27;).textContent = &#x27;Sedang dimasukkan…&#x27;;
+    return ps(&#x27;masukkan&#x27;, [hasil.xml, hasil.sequence]).then(function (r) { $(&#x27;masuk&#x27;).disabled = false; S.masuk = S.masuk || r.ok; simpan(); tombol(S.masuk); if (!r.ok) $(&#x27;cekt&#x27;).textContent = r.data; });
+  }
+  function ragu(T) {
+    var q = $(&#x27;tq&#x27;), pilih = {}; q.textContent = &#x27;&#x27;; S.pid = 0; simpan(); $(&#x27;lanjut&#x27;).disabled = true;
+    T.mic.forEach(function (m, n) {
+      var d = document.createElement(&#x27;div&#x27;), a = document.createElement(&#x27;audio&#x27;), g = document.createElement(&#x27;div&#x27;); d.className = &#x27;orang&#x27;; g.className = &#x27;gb&#x27;; a.controls = true; a.style.width = &#x27;100%&#x27;; a.src = url(m.suara); a.setAttribute(&#x27;aria-label&#x27;, &#x27;Suara &#x27; + (n + 1));
+      T.kamera.filter(function (k) { return !k.wide; }).forEach(function (k) { var b = document.createElement(&#x27;button&#x27;), i = document.createElement(&#x27;img&#x27;); i.src = url(k.gambar) + &#x27;?&#x27; + Date.now(); i.alt = &#x27;Kamera &#x27; + (k.id + 1); b.setAttribute(&#x27;aria-pressed&#x27;, &#x27;false&#x27;); b.appendChild(i);
+        b.onclick = function () { pilih[m.id] = k.id; [].forEach.call(g.children, function (x) { x.setAttribute(&#x27;aria-pressed&#x27;, String(x === b)); }); $(&#x27;lanjut&#x27;).disabled = Object.keys(pilih).length &lt; T.mic.length; }; g.appendChild(b); });
+      d.appendChild(a); d.appendChild(g); q.appendChild(d);
+    });
+    $(&#x27;lanjut&#x27;).onclick = function () { var P = {}; Object.keys(pilih).forEach(function (m) { (P[pilih[m]] = P[pilih[m]] || []).push(Number(m)); }); mulai(S.folder, { wide: T.wide, punya: P, yakin: 1 }); };
+    lihat(&#x27;ragu&#x27;);
+  }
+  // jendela mulai dari: folder terakhir -&gt; folder project Premiere -&gt; hardisk luar -&gt; rumah (jangan kosong: Premiere melemparnya ke Documents)
+  function awalFolder(proj) {
+    proj = (proj || &#x27;&#x27;).replace(/^\\\\\?\\/, &#x27;&#x27;);      // Premiere Windows: \\?\C:\...
+    var L = [S &amp;&amp; S.folder ? path.dirname(S.folder) : &#x27;&#x27;, proj ? path.dirname(proj) : &#x27;&#x27;];
+    if (!WIN) try { if (fs.readdirSync(&#x27;/Volumes&#x27;).some(function (v) { return v[0] !== &#x27;.&#x27; &amp;&amp; !fs.lstatSync(&#x27;/Volumes/&#x27; + v).isSymbolicLink(); })) L.push(&#x27;/Volumes&#x27;); } catch (e) {}
+    return L.concat(os.homedir()).filter(function (p) { return p &amp;&amp; fs.existsSync(p); })[0];
+  }
+  function pilihFolder() {
+    ps(&#x27;project&#x27;).then(function (p) {
+      var r = window.cep.fs.showOpenDialogEx(false, true, &#x27;Pilih folder podcast&#x27;, awalFolder(p.ok ? p.data : &#x27;&#x27;)), f = r &amp;&amp; r.data &amp;&amp; r.data[0]; if (!f) return;
+      if (/^file:/.test(f)) f = decodeURIComponent(f.replace(WIN ? /^file:\/\/(localhost)?\// : /^file:\/\/(localhost)?/, &#x27;&#x27;)); else if (!fs.existsSync(f)) { try { f = decodeURIComponent(f); } catch (e) {} }
+      mulai(f);
+    });
+  }
+  $(&#x27;taruh&#x27;).onclick = pilihFolder; $(&#x27;ganti&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;lagi&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;masuk&#x27;).onclick = masukkan;
+  $(&#x27;ulang&#x27;).onclick = function () { if (S &amp;&amp; S.folder) mulai(S.folder); else lihat(&#x27;siap&#x27;); }; $(&#x27;log&#x27;).onclick = function () { if (WIN) cp.spawn(&#x27;notepad.exe&#x27;, [LOG]); else cp.spawn(&#x27;/usr/bin/open&#x27;, [&#x27;-a&#x27;, &#x27;TextEdit&#x27;, LOG]); };
+  $(&#x27;stop&#x27;).onclick = function () { berhentiPantau(); try { if (WIN) cp.spawnSync(&#x27;taskkill&#x27;, [&#x27;/PID&#x27;, String(S.pid), &#x27;/T&#x27;, &#x27;/F&#x27;], { windowsHide: true }); else process.kill(-S.pid, &#x27;SIGTERM&#x27;); } catch (e) {} S.pid = 0; simpan(); lihat(&#x27;siap&#x27;); };
+  document.body.addEventListener(&#x27;dragover&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;masuk&#x27;; }); document.body.addEventListener(&#x27;dragleave&#x27;, function () { $(&#x27;taruh&#x27;).className = &#x27;&#x27;; });
+  document.body.addEventListener(&#x27;drop&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;&#x27;; var f = e.dataTransfer.files[0]; if ($(&#x27;siap&#x27;).hidden || !f) return; if (f.path &amp;&amp; fs.existsSync(f.path) &amp;&amp; fs.statSync(f.path).isDirectory()) mulai(f.path); });
+  function arti() { [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { r.parentNode.className = r.checked ? &#x27;pilih&#x27; : &#x27;&#x27;; }); $(&#x27;artigaya&#x27;).textContent = document.querySelector(&#x27;[name=gaya]:checked&#x27;).getAttribute(&#x27;data-arti&#x27;); }
+  [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { if (r.value === ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).getItem(&#x27;gaya&#x27;)) r.checked = true; r.onchange = function () { ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).setItem(&#x27;gaya&#x27;, r.value); arti(); }; }); arti();
+  try { S = JSON.parse(fs.readFileSync(ST, &#x27;utf8&#x27;)); } catch (e) {}
+  if (S &amp;&amp; S.pid) pantau();           // panel ditutup di tengah jalan: sambung lagi
+})();
+&lt;/script&gt;&lt;/html&gt;
+"></iframe><iframe style="width:320px;height:410px;border:0" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;id&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;DUMBPOD&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;padding:18px;background:#121212;color:#f5f3ea;font:14px/1.5 -apple-system,&quot;Segoe UI&quot;,sans-serif;display:flex;flex-direction:column}
+section{flex:1;min-height:0;display:flex;flex-direction:column}
+h1.merek{font-size:30px;font-weight:900;letter-spacing:-1px;color:#ffd60a;margin:0}
+h1{font-size:19px;line-height:1.3;font-weight:650;margin:0 0 6px}p{margin:0 0 12px;color:#b5b1a2}
+button{font:inherit;color:inherit;border:0;border-radius:10px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.utama{background:#ffd60a;color:#151200;font-weight:650;padding:13px 16px;width:100%}.utama:hover{background:#ffe34d}
+.biasa{background:#2b2b2b;padding:10px 14px;width:100%;margin-top:8px}.biasa:hover{background:#3a3a3a}
+:focus-visible{outline:2px solid #fff0a0;outline-offset:2px}
+#taruh{flex:1;min-height:110px;max-height:260px;background:#1b1b1b;border:2px dashed #6b6020;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
+#taruh:hover,#taruh.masuk{border-color:#ffd60a;background:#24220f}#taruh b{font-size:17px}#taruh span{color:#b5b1a2;font-size:13px;margin-top:4px}
+#bar{height:10px;border-radius:9px;background:#2b2b2b;overflow:hidden;margin:6px 0 8px}#isi{height:100%;width:0;background:#ffd60a;border-radius:9px;transition:width .5s}
+.kecil{font-size:13px;color:#b5b1a2}#folder{overflow-wrap:anywhere}
+ul{list-style:none;padding:0;margin:0 0 14px;overflow:auto}li{padding:7px 0;border-top:1px solid #2b2b2b;font-size:13px;overflow-wrap:anywhere}li b{color:#ffe34d;font-variant-numeric:tabular-nums;margin-right:6px}
+.orang{margin:0 0 16px}.gb{display:flex;gap:8px;margin-top:8px}.gb button{flex:1;padding:0;background:#1b1b1b;border:3px solid transparent;overflow:hidden;min-width:0}.gb img{width:100%;display:block}.gb button[aria-pressed=true]{border-color:#ffd60a}
+.gaya{border:0;margin:0 0 14px;padding:0;min-width:0}.gaya legend{font-size:13px;color:#b5b1a2;margin-bottom:6px;padding:0}.gaya div{display:flex;gap:6px}.gaya label{flex:1;text-align:center;font-weight:650;background:#1b1b1b;border:2px solid transparent;border-radius:10px;padding:8px 4px;cursor:pointer}.gaya label:hover{background:#262626}.gaya label.pilih{border-color:#ffd60a;background:#24220f;color:#ffd60a}.gaya label:focus-within{outline:2px solid #fff0a0;outline-offset:2px}.gaya input{position:absolute;opacity:0}#artigaya{margin:7px 0 0;min-height:36px}
+.ruang{flex:1}.gulir{overflow:auto;flex:1;min-height:0}
+@media (prefers-reduced-motion:reduce){#isi{transition:none}}
+&lt;/style&gt;
+&lt;section id=&quot;siap&quot;&gt;
+  &lt;h1 class=&quot;merek&quot;&gt;DUMBPOD&lt;/h1&gt;&lt;p&gt;Masukin satu folder, kelar. Nggak perlu mikir.&lt;/p&gt;
+  &lt;fieldset class=&quot;gaya&quot;&gt;&lt;legend&gt;Gaya&lt;/legend&gt;&lt;div&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;calm&quot; checked data-arti=&quot;Kayak PutBal. Tenang, tapi sahut-sahutannya tetap hidup.&quot;&gt;Calm&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;serius&quot; data-arti=&quot;Kayak Endgame-nya Gita Wirjawan. Jarang pindah kamera, fokus ke isi.&quot;&gt;Serius&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;rame&quot; data-arti=&quot;Kayak podcast Deddy Corbuzier atau Vindes. Cepat pindah, reaksi ikut kelihatan.&quot;&gt;Rame&lt;/label&gt;&lt;/div&gt;
+    &lt;p class=&quot;kecil&quot; id=&quot;artigaya&quot;&gt;&lt;/p&gt;
+  &lt;/fieldset&gt;
+  &lt;button id=&quot;taruh&quot;&gt;&lt;b&gt;Pilih folder podcast&lt;/b&gt;&lt;span&gt;Isinya video semua kamera dan rekaman mic, dari satu episode&lt;/span&gt;&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;jalan&quot; hidden&gt;
+  &lt;h1 id=&quot;lk&quot; role=&quot;status&quot;&gt;Mulai…&lt;/h1&gt;&lt;div id=&quot;bar&quot;&gt;&lt;div id=&quot;isi&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot; id=&quot;ket&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;folder&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot;&gt;Boleh sambil ngedit yang lain. Jangan cabut hardisk atau tutup laptop.&lt;/p&gt;&lt;button class=&quot;biasa&quot; id=&quot;stop&quot;&gt;Berhenti&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;beres&quot; hidden&gt;
+  &lt;h1&gt;Sudah tersusun&lt;/h1&gt;&lt;p id=&quot;ring&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;cekt&quot;&gt;&lt;/p&gt;&lt;ul id=&quot;cek&quot;&gt;&lt;/ul&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;masuk&quot;&gt;Masukkan ke timeline&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;lagi&quot;&gt;Coba gaya atau folder lain&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;ragu&quot; hidden&gt;
+  &lt;h1&gt;Bantu sebentar, ini suara siapa?&lt;/h1&gt;&lt;p&gt;Putar suaranya, lalu klik orangnya.&lt;/p&gt;&lt;div id=&quot;tq&quot; class=&quot;gulir&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;lanjut&quot;&gt;Lanjut&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;salah&quot; hidden&gt;
+  &lt;h1 id=&quot;sj&quot;&gt;Belum bisa disusun&lt;/h1&gt;&lt;p id=&quot;st&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;ulang&quot;&gt;Coba lagi&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;ganti&quot;&gt;Pilih folder lain&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;log&quot;&gt;Lihat catatan&lt;/button&gt;
+&lt;/section&gt;
+&lt;script&gt;
+// Premiere + Node tiruan, hanya untuk melihat panel di browser. ?mode=siap|jalan|beres|ragu|salah
+var MODE=&#x27;salah&#x27;,LOGS={jalan:&#x27;@@{&quot;langkah&quot;:&quot;teks&quot;,&quot;teks&quot;:&quot;Mendengarkan obrolan&quot;,&quot;persen&quot;:42}\n&#x27;,
+beres:&#x27;@@{&quot;selesai&quot;:{&quot;menit&quot;:72.5,&quot;potongan&quot;:291,&quot;persen&quot;:{&quot;WIDE&quot;:20,&quot;TAMU&quot;:49,&quot;HOST&quot;:31},&quot;cek&quot;:[[2046,&quot;selaan tamu: bisa jadi&quot;],[4333,&quot;selaan tamu: tanggal 27&quot;]],&quot;xml&quot;:&quot;/x.xml&quot;,&quot;sequence&quot;:&quot;PutBal - SUSUN v1&quot;},&quot;persen&quot;:100}\n&#x27;,
+ragu:&#x27;@@{&quot;tanya&quot;:{&quot;wide&quot;:0,&quot;kamera&quot;:[{&quot;id&quot;:0,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:true},{&quot;id&quot;:1,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false},{&quot;id&quot;:2,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false}],&quot;mic&quot;:[{&quot;id&quot;:0,&quot;suara&quot;:&quot;a.wav&quot;},{&quot;id&quot;:1,&quot;suara&quot;:&quot;a.wav&quot;}]}}\n&#x27;,
+salah:&#x27;@@{&quot;masalah&quot;:&quot;Aku nggak nemu rekaman mic per orang di folder ini. Masukkan file mic-nya (misalnya TRACK01.WAV dan TRACK02.WAV) ke folder yang sama dengan videonya, lalu coba lagi.&quot;}\n&#x27;};
+window.PANGGIL=[];var Buffer={alloc:function(n){return {t:&#x27;&#x27;,toString:function(){return this.t}}}},process={pid:1,kill:function(p,s){PANGGIL.push([&#x27;kill&#x27;,p,s])}};
+function require(n){return {fs:{existsSync:function(){return MODE!==&#x27;pasang&#x27;},writeFileSync:function(a,b){PANGGIL.push([&#x27;tulis&#x27;,a,b])},openSync:function(){return 1},closeSync:function(){},fstatSync:function(){return {size:(LOGS[MODE]||&#x27;&#x27;).length}},readSync:function(fd,b){b.t=LOGS[MODE]||&#x27;&#x27;;return b.t.length},readFileSync:function(){if(MODE===&#x27;siap&#x27;||MODE===&#x27;pasang&#x27;)throw 1;return JSON.stringify({pid:9,folder:&#x27;/Volumes/HARDISK/Podcast/Episode 8&#x27;,mulai:Date.now()-5e5,project:&#x27;/a.prproj&#x27;})}},
+path:{join:function(){return [].join.call(arguments,&#x27;/&#x27;)},basename:function(p){return p.split(&#x27;/&#x27;).pop()},dirname:function(p){return p}},os:{homedir:function(){return &#x27;/h&#x27;},tmpdir:function(){return &#x27;/t&#x27;}},child_process:{spawn:function(a,b){PANGGIL.push([&#x27;spawn&#x27;,a,b]);return {pid:9,unref:function(){},on:function(){}}}}}[n]}
+window.cep={fs:{showOpenDialogEx:function(){return {data:[&#x27;/Volumes/HARDISK/Episode 8&#x27;]}}}};
+&lt;/script&gt;&lt;script&gt;var SystemPath={EXTENSION:1};function CSInterface(){this.getSystemPath=function(){return &#x27;/ext&#x27;};this.evalScript=function(s,f){PANGGIL.push([&#x27;ps&#x27;,s]);f(/project/.test(s)?&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;/a.prproj&quot;}&#x27;:&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;PutBal&quot;}&#x27;)}}&lt;/script&gt;&lt;script&gt;(function () {
+  var fs = require(&#x27;fs&#x27;), path = require(&#x27;path&#x27;), os = require(&#x27;os&#x27;), cp = require(&#x27;child_process&#x27;), cs = new CSInterface();
+  var WIN = process.platform === &#x27;win32&#x27;, PASANG = WIN ? &#x27;PASANG.bat&#x27; : &#x27;PASANG.command&#x27;;
+  var DATA = WIN ? path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), &#x27;AppData/Local&#x27;), &#x27;DUMBPOD&#x27;) : path.join(os.homedir(), &#x27;Library/Application Support/DUMBPOD&#x27;);
+  var PY = path.join(DATA, WIN ? &#x27;venv/Scripts/pythonw.exe&#x27; : &#x27;venv/bin/python&#x27;), LOG = path.join(DATA, &#x27;catatan.txt&#x27;), ST = path.join(DATA, &#x27;panel.json&#x27;);
+  var MESIN = path.join(cs.getSystemPath(SystemPath.EXTENSION), &#x27;mesin/dumbpod.py&#x27;), $ = function (i) { return document.getElementById(i); };
+  var S = null, baca = 0, sisa = &#x27;&#x27;, jam = null, hasil = null;
+  function lihat(n) { [&#x27;siap&#x27;, &#x27;jalan&#x27;, &#x27;beres&#x27;, &#x27;ragu&#x27;, &#x27;salah&#x27;].forEach(function (x) { $(x).hidden = x !== n; }); }
+  function simpan() { try { fs.writeFileSync(ST, JSON.stringify(S)); } catch (e) {} }
+  function ps(fn, a) { return new Promise(function (ok) { cs.evalScript(&#x27;DUMBPOD.&#x27; + fn + &#x27;(&#x27; + (a || []).map(function (x) { return JSON.stringify(x).replace(/[\u007f-\uffff]/g, function (c) { return &#x27;\\u&#x27; + (&#x27;0000&#x27; + c.charCodeAt(0).toString(16)).slice(-4); }); }).join(&#x27;,&#x27;) + &#x27;)&#x27;, function (r) { try { ok(JSON.parse(r)); } catch (e) { ok({ ok: false, data: &#x27;Premiere tidak menjawab. Coba sekali lagi.&#x27; }); } }); }); }
+  function hidup(p) { try { process.kill(p, 0); return true; } catch (e) { return false; } }
+  function salah(t, j) { berhentiPantau(); $(&#x27;sj&#x27;).textContent = j || &#x27;Belum bisa disusun&#x27;; $(&#x27;st&#x27;).textContent = t; lihat(&#x27;salah&#x27;); if (S) { S.pid = 0; simpan(); } }
+  function kurang() {
+    var P = [[PY, &#x27;mesin&#x27;], [path.join(DATA, &#x27;model/whisper&#x27;, WIN ? &#x27;model.bin&#x27; : &#x27;weights.safetensors&#x27;), &#x27;telinga (transkrip)&#x27;], [path.join(DATA, &#x27;model/ast/model.safetensors&#x27;), &#x27;pendeteksi ketawa&#x27;], [path.join(DATA, &#x27;model/face_landmarker.task&#x27;), &#x27;pengenal wajah&#x27;]];
+    return P.filter(function (x) { return !fs.existsSync(x[0]); }).map(function (x) { return x[1]; });
+  }
+  function mulai(folder, jawab) {
+    var k = kurang(); if (k.length) return salah(&#x27;Yang belum ada: &#x27; + k.join(&#x27;, &#x27;) + &#x27;. Buka file &#x27; + PASANG + &#x27; dulu, cukup sekali.&#x27;, &#x27;DUMBPOD belum selesai dipasang&#x27;);
+    var a = [&#x27;-u&#x27;, MESIN, folder, &#x27;--gaya&#x27;, document.querySelector(&#x27;[name=gaya]:checked&#x27;).value];
+    if (jawab) { var f = path.join(DATA, &#x27;jawab.json&#x27;); fs.writeFileSync(f, JSON.stringify(jawab)); a.push(&#x27;--jawab&#x27;, f); }
+    ps(&#x27;project&#x27;).then(function (r) {
+      var fd = fs.openSync(LOG, &#x27;w&#x27;), env = {}, p;
+      if (WIN) { Object.keys(process.env).forEach(function (k) { if (!/^PYTHON/i.test(k)) env[k] = process.env[k]; }); env.PYTHONUTF8 = &#x27;1&#x27;; p = cp.spawn(PY, a.concat(&#x27;--catatan&#x27;, LOG), { detached: true, stdio: &#x27;ignore&#x27;, windowsHide: true, env: env }); }      // pythonw = tanpa jendela hitam, catatan ditulis mesinnya sendiri
+      else p = cp.spawn(PY, a, { detached: true, stdio: [&#x27;ignore&#x27;, fd, fd], env: { HOME: os.homedir(), PATH: &#x27;/usr/bin:/bin:/usr/sbin:/sbin&#x27;, LANG: &#x27;en_US.UTF-8&#x27;, TMPDIR: os.tmpdir() } });
+      p.on(&#x27;error&#x27;, function (e) { salah(&#x27;Mesinnya nggak bisa dijalankan. Buka &#x27; + PASANG + &#x27; sekali lagi. (&#x27; + e.message + &#x27;)&#x27;); });
+      fs.closeSync(fd); p.unref(); S = { pid: p.pid, folder: folder, mulai: Date.now(), project: r.ok ? r.data : &#x27;&#x27;, masuk: false }; simpan(); pantau();
+    });
+  }
+  function berhentiPantau() { clearInterval(jam); jam = null; }
+  function pantau() { berhentiPantau(); baca = 0; sisa = &#x27;&#x27;; hasil = null; $(&#x27;lk&#x27;).textContent = &#x27;Mulai…&#x27;; $(&#x27;isi&#x27;).style.width = &#x27;0&#x27;; $(&#x27;ket&#x27;).textContent = &#x27;&#x27;; $(&#x27;folder&#x27;).textContent = path.basename(S.folder); lihat(&#x27;jalan&#x27;); jam = setInterval(tik, 700); tik(); }
+  function url(p) { return encodeURI((WIN ? &#x27;file:///&#x27; : &#x27;file://&#x27;) + p.replace(/\\/g, &#x27;/&#x27;)).replace(/#/g, &#x27;%23&#x27;); }
+  function menit(ms) { var m = Math.max(1, Math.round(ms / 60000)); return m + &#x27; menit&#x27;; }
+  function tik() {
+    var mati = !hidup(S.pid), b; try { var fd = fs.openSync(LOG, &#x27;r&#x27;), n = fs.fstatSync(fd).size - baca; b = Buffer.alloc(Math.max(0, n)); if (n &gt; 0) baca += fs.readSync(fd, b, 0, n, baca); fs.closeSync(fd); } catch (e) { b = Buffer.alloc(0); }
+    var L = (sisa + b.toString(&#x27;utf8&#x27;)).split(&#x27;\n&#x27;), akhir = null; sisa = L.pop();
+    L.forEach(function (l) { if (l.slice(0, 2) !== &#x27;@@&#x27;) return; var j; try { j = JSON.parse(l.slice(2)); } catch (e) { return; }
+      if (j.langkah) { $(&#x27;lk&#x27;).textContent = j.teks; $(&#x27;isi&#x27;).style.width = j.persen + &#x27;%&#x27;; var t = Date.now() - S.mulai; $(&#x27;ket&#x27;).textContent = j.persen + &#x27;%, sudah &#x27; + menit(t) + (j.persen &gt; 14 ? &#x27;, kira-kira &#x27; + menit(t * (100 - j.persen) / j.persen) + &#x27; lagi&#x27; : &#x27;&#x27;); }
+      if (j.selesai || j.masalah || j.tanya) akhir = j; });
+    if (akhir) { berhentiPantau(); if (akhir.masalah) return salah(akhir.masalah); if (akhir.tanya) return ragu(akhir.tanya); return beres(akhir.selesai); }
+    if (mati) salah(&#x27;Prosesnya berhenti sebelum selesai. Klik Coba lagi, nanti lanjut dari langkah terakhir.&#x27;);
+  }
+  function tc(s) { var m = Math.floor(s / 60), d = Math.floor(s % 60); return m + &#x27;:&#x27; + (d &lt; 10 ? &#x27;0&#x27; : &#x27;&#x27;) + d; }
+  function beres(r) {
+    hasil = r; S.pid = 0; simpan();
+    $(&#x27;ring&#x27;).textContent = String(r.menit).replace(&#x27;.&#x27;, &#x27;,&#x27;) + &#x27; menit, &#x27; + r.potongan + &#x27; potongan. Wide &#x27; + (r.persen.WIDE || 0) + &#x27;% dari video.&#x27;;
+    $(&#x27;cekt&#x27;).textContent = r.cek.length ? &#x27;Tonton dulu bagian ini (ada marker CEK di timeline):&#x27; : &#x27;Tetap tonton sekali sebelum upload.&#x27;;
+    var u = $(&#x27;cek&#x27;); u.textContent = &#x27;&#x27;; r.cek.forEach(function (c) { var li = document.createElement(&#x27;li&#x27;), b = document.createElement(&#x27;b&#x27;); b.textContent = tc(c[0]); li.appendChild(b); li.appendChild(document.createTextNode(c[1])); u.appendChild(li); });
+    lihat(&#x27;beres&#x27;); tombol(S.masuk);
+    if (!S.masuk) ps(&#x27;project&#x27;).then(function (p) { if (p.ok &amp;&amp; p.data &amp;&amp; p.data === S.project) masukkan(); });      // project masih sama -&gt; langsung masuk timeline
+  }
+  function tombol(sudah) { $(&#x27;masuk&#x27;).textContent = sudah ? &#x27;Masukkan sekali lagi&#x27; : &#x27;Masukkan ke timeline&#x27;; $(&#x27;masuk&#x27;).className = sudah ? &#x27;biasa&#x27; : &#x27;utama&#x27;; }
+  function masukkan() {
+    $(&#x27;masuk&#x27;).disabled = true; $(&#x27;masuk&#x27;).textContent = &#x27;Sedang dimasukkan…&#x27;;
+    return ps(&#x27;masukkan&#x27;, [hasil.xml, hasil.sequence]).then(function (r) { $(&#x27;masuk&#x27;).disabled = false; S.masuk = S.masuk || r.ok; simpan(); tombol(S.masuk); if (!r.ok) $(&#x27;cekt&#x27;).textContent = r.data; });
+  }
+  function ragu(T) {
+    var q = $(&#x27;tq&#x27;), pilih = {}; q.textContent = &#x27;&#x27;; S.pid = 0; simpan(); $(&#x27;lanjut&#x27;).disabled = true;
+    T.mic.forEach(function (m, n) {
+      var d = document.createElement(&#x27;div&#x27;), a = document.createElement(&#x27;audio&#x27;), g = document.createElement(&#x27;div&#x27;); d.className = &#x27;orang&#x27;; g.className = &#x27;gb&#x27;; a.controls = true; a.style.width = &#x27;100%&#x27;; a.src = url(m.suara); a.setAttribute(&#x27;aria-label&#x27;, &#x27;Suara &#x27; + (n + 1));
+      T.kamera.filter(function (k) { return !k.wide; }).forEach(function (k) { var b = document.createElement(&#x27;button&#x27;), i = document.createElement(&#x27;img&#x27;); i.src = url(k.gambar) + &#x27;?&#x27; + Date.now(); i.alt = &#x27;Kamera &#x27; + (k.id + 1); b.setAttribute(&#x27;aria-pressed&#x27;, &#x27;false&#x27;); b.appendChild(i);
+        b.onclick = function () { pilih[m.id] = k.id; [].forEach.call(g.children, function (x) { x.setAttribute(&#x27;aria-pressed&#x27;, String(x === b)); }); $(&#x27;lanjut&#x27;).disabled = Object.keys(pilih).length &lt; T.mic.length; }; g.appendChild(b); });
+      d.appendChild(a); d.appendChild(g); q.appendChild(d);
+    });
+    $(&#x27;lanjut&#x27;).onclick = function () { var P = {}; Object.keys(pilih).forEach(function (m) { (P[pilih[m]] = P[pilih[m]] || []).push(Number(m)); }); mulai(S.folder, { wide: T.wide, punya: P, yakin: 1 }); };
+    lihat(&#x27;ragu&#x27;);
+  }
+  // jendela mulai dari: folder terakhir -&gt; folder project Premiere -&gt; hardisk luar -&gt; rumah (jangan kosong: Premiere melemparnya ke Documents)
+  function awalFolder(proj) {
+    proj = (proj || &#x27;&#x27;).replace(/^\\\\\?\\/, &#x27;&#x27;);      // Premiere Windows: \\?\C:\...
+    var L = [S &amp;&amp; S.folder ? path.dirname(S.folder) : &#x27;&#x27;, proj ? path.dirname(proj) : &#x27;&#x27;];
+    if (!WIN) try { if (fs.readdirSync(&#x27;/Volumes&#x27;).some(function (v) { return v[0] !== &#x27;.&#x27; &amp;&amp; !fs.lstatSync(&#x27;/Volumes/&#x27; + v).isSymbolicLink(); })) L.push(&#x27;/Volumes&#x27;); } catch (e) {}
+    return L.concat(os.homedir()).filter(function (p) { return p &amp;&amp; fs.existsSync(p); })[0];
+  }
+  function pilihFolder() {
+    ps(&#x27;project&#x27;).then(function (p) {
+      var r = window.cep.fs.showOpenDialogEx(false, true, &#x27;Pilih folder podcast&#x27;, awalFolder(p.ok ? p.data : &#x27;&#x27;)), f = r &amp;&amp; r.data &amp;&amp; r.data[0]; if (!f) return;
+      if (/^file:/.test(f)) f = decodeURIComponent(f.replace(WIN ? /^file:\/\/(localhost)?\// : /^file:\/\/(localhost)?/, &#x27;&#x27;)); else if (!fs.existsSync(f)) { try { f = decodeURIComponent(f); } catch (e) {} }
+      mulai(f);
+    });
+  }
+  $(&#x27;taruh&#x27;).onclick = pilihFolder; $(&#x27;ganti&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;lagi&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;masuk&#x27;).onclick = masukkan;
+  $(&#x27;ulang&#x27;).onclick = function () { if (S &amp;&amp; S.folder) mulai(S.folder); else lihat(&#x27;siap&#x27;); }; $(&#x27;log&#x27;).onclick = function () { if (WIN) cp.spawn(&#x27;notepad.exe&#x27;, [LOG]); else cp.spawn(&#x27;/usr/bin/open&#x27;, [&#x27;-a&#x27;, &#x27;TextEdit&#x27;, LOG]); };
+  $(&#x27;stop&#x27;).onclick = function () { berhentiPantau(); try { if (WIN) cp.spawnSync(&#x27;taskkill&#x27;, [&#x27;/PID&#x27;, String(S.pid), &#x27;/T&#x27;, &#x27;/F&#x27;], { windowsHide: true }); else process.kill(-S.pid, &#x27;SIGTERM&#x27;); } catch (e) {} S.pid = 0; simpan(); lihat(&#x27;siap&#x27;); };
+  document.body.addEventListener(&#x27;dragover&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;masuk&#x27;; }); document.body.addEventListener(&#x27;dragleave&#x27;, function () { $(&#x27;taruh&#x27;).className = &#x27;&#x27;; });
+  document.body.addEventListener(&#x27;drop&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;&#x27;; var f = e.dataTransfer.files[0]; if ($(&#x27;siap&#x27;).hidden || !f) return; if (f.path &amp;&amp; fs.existsSync(f.path) &amp;&amp; fs.statSync(f.path).isDirectory()) mulai(f.path); });
+  function arti() { [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { r.parentNode.className = r.checked ? &#x27;pilih&#x27; : &#x27;&#x27;; }); $(&#x27;artigaya&#x27;).textContent = document.querySelector(&#x27;[name=gaya]:checked&#x27;).getAttribute(&#x27;data-arti&#x27;); }
+  [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { if (r.value === ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).getItem(&#x27;gaya&#x27;)) r.checked = true; r.onchange = function () { ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).setItem(&#x27;gaya&#x27;, r.value); arti(); }; }); arti();
+  try { S = JSON.parse(fs.readFileSync(ST, &#x27;utf8&#x27;)); } catch (e) {}
+  if (S &amp;&amp; S.pid) pantau();           // panel ditutup di tengah jalan: sambung lagi
+})();
+&lt;/script&gt;&lt;/html&gt;
+"></iframe><iframe style="width:320px;height:410px;border:0" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;id&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;DUMBPOD&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;padding:18px;background:#121212;color:#f5f3ea;font:14px/1.5 -apple-system,&quot;Segoe UI&quot;,sans-serif;display:flex;flex-direction:column}
+section{flex:1;min-height:0;display:flex;flex-direction:column}
+h1.merek{font-size:30px;font-weight:900;letter-spacing:-1px;color:#ffd60a;margin:0}
+h1{font-size:19px;line-height:1.3;font-weight:650;margin:0 0 6px}p{margin:0 0 12px;color:#b5b1a2}
+button{font:inherit;color:inherit;border:0;border-radius:10px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.utama{background:#ffd60a;color:#151200;font-weight:650;padding:13px 16px;width:100%}.utama:hover{background:#ffe34d}
+.biasa{background:#2b2b2b;padding:10px 14px;width:100%;margin-top:8px}.biasa:hover{background:#3a3a3a}
+:focus-visible{outline:2px solid #fff0a0;outline-offset:2px}
+#taruh{flex:1;min-height:110px;max-height:260px;background:#1b1b1b;border:2px dashed #6b6020;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
+#taruh:hover,#taruh.masuk{border-color:#ffd60a;background:#24220f}#taruh b{font-size:17px}#taruh span{color:#b5b1a2;font-size:13px;margin-top:4px}
+#bar{height:10px;border-radius:9px;background:#2b2b2b;overflow:hidden;margin:6px 0 8px}#isi{height:100%;width:0;background:#ffd60a;border-radius:9px;transition:width .5s}
+.kecil{font-size:13px;color:#b5b1a2}#folder{overflow-wrap:anywhere}
+ul{list-style:none;padding:0;margin:0 0 14px;overflow:auto}li{padding:7px 0;border-top:1px solid #2b2b2b;font-size:13px;overflow-wrap:anywhere}li b{color:#ffe34d;font-variant-numeric:tabular-nums;margin-right:6px}
+.orang{margin:0 0 16px}.gb{display:flex;gap:8px;margin-top:8px}.gb button{flex:1;padding:0;background:#1b1b1b;border:3px solid transparent;overflow:hidden;min-width:0}.gb img{width:100%;display:block}.gb button[aria-pressed=true]{border-color:#ffd60a}
+.gaya{border:0;margin:0 0 14px;padding:0;min-width:0}.gaya legend{font-size:13px;color:#b5b1a2;margin-bottom:6px;padding:0}.gaya div{display:flex;gap:6px}.gaya label{flex:1;text-align:center;font-weight:650;background:#1b1b1b;border:2px solid transparent;border-radius:10px;padding:8px 4px;cursor:pointer}.gaya label:hover{background:#262626}.gaya label.pilih{border-color:#ffd60a;background:#24220f;color:#ffd60a}.gaya label:focus-within{outline:2px solid #fff0a0;outline-offset:2px}.gaya input{position:absolute;opacity:0}#artigaya{margin:7px 0 0;min-height:36px}
+.ruang{flex:1}.gulir{overflow:auto;flex:1;min-height:0}
+@media (prefers-reduced-motion:reduce){#isi{transition:none}}
+&lt;/style&gt;
+&lt;section id=&quot;siap&quot;&gt;
+  &lt;h1 class=&quot;merek&quot;&gt;DUMBPOD&lt;/h1&gt;&lt;p&gt;Masukin satu folder, kelar. Nggak perlu mikir.&lt;/p&gt;
+  &lt;fieldset class=&quot;gaya&quot;&gt;&lt;legend&gt;Gaya&lt;/legend&gt;&lt;div&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;calm&quot; checked data-arti=&quot;Kayak PutBal. Tenang, tapi sahut-sahutannya tetap hidup.&quot;&gt;Calm&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;serius&quot; data-arti=&quot;Kayak Endgame-nya Gita Wirjawan. Jarang pindah kamera, fokus ke isi.&quot;&gt;Serius&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gaya&quot; value=&quot;rame&quot; data-arti=&quot;Kayak podcast Deddy Corbuzier atau Vindes. Cepat pindah, reaksi ikut kelihatan.&quot;&gt;Rame&lt;/label&gt;&lt;/div&gt;
+    &lt;p class=&quot;kecil&quot; id=&quot;artigaya&quot;&gt;&lt;/p&gt;
+  &lt;/fieldset&gt;
+  &lt;button id=&quot;taruh&quot;&gt;&lt;b&gt;Pilih folder podcast&lt;/b&gt;&lt;span&gt;Isinya video semua kamera dan rekaman mic, dari satu episode&lt;/span&gt;&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;jalan&quot; hidden&gt;
+  &lt;h1 id=&quot;lk&quot; role=&quot;status&quot;&gt;Mulai…&lt;/h1&gt;&lt;div id=&quot;bar&quot;&gt;&lt;div id=&quot;isi&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot; id=&quot;ket&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;folder&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;p class=&quot;kecil&quot;&gt;Boleh sambil ngedit yang lain. Jangan cabut hardisk atau tutup laptop.&lt;/p&gt;&lt;button class=&quot;biasa&quot; id=&quot;stop&quot;&gt;Berhenti&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;beres&quot; hidden&gt;
+  &lt;h1&gt;Sudah tersusun&lt;/h1&gt;&lt;p id=&quot;ring&quot;&gt;&lt;/p&gt;&lt;p class=&quot;kecil&quot; id=&quot;cekt&quot;&gt;&lt;/p&gt;&lt;ul id=&quot;cek&quot;&gt;&lt;/ul&gt;
+  &lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;masuk&quot;&gt;Masukkan ke timeline&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;lagi&quot;&gt;Coba gaya atau folder lain&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;ragu&quot; hidden&gt;
+  &lt;h1&gt;Bantu sebentar, ini suara siapa?&lt;/h1&gt;&lt;p&gt;Putar suaranya, lalu klik orangnya.&lt;/p&gt;&lt;div id=&quot;tq&quot; class=&quot;gulir&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;lanjut&quot;&gt;Lanjut&lt;/button&gt;
+&lt;/section&gt;
+&lt;section id=&quot;salah&quot; hidden&gt;
+  &lt;h1 id=&quot;sj&quot;&gt;Belum bisa disusun&lt;/h1&gt;&lt;p id=&quot;st&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;div class=&quot;ruang&quot;&gt;&lt;/div&gt;&lt;button class=&quot;utama&quot; id=&quot;ulang&quot;&gt;Coba lagi&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;ganti&quot;&gt;Pilih folder lain&lt;/button&gt;&lt;button class=&quot;biasa&quot; id=&quot;log&quot;&gt;Lihat catatan&lt;/button&gt;
+&lt;/section&gt;
+&lt;script&gt;
+// Premiere + Node tiruan, hanya untuk melihat panel di browser. ?mode=siap|jalan|beres|ragu|salah
+var MODE=&#x27;pasang&#x27;,LOGS={jalan:&#x27;@@{&quot;langkah&quot;:&quot;teks&quot;,&quot;teks&quot;:&quot;Mendengarkan obrolan&quot;,&quot;persen&quot;:42}\n&#x27;,
+beres:&#x27;@@{&quot;selesai&quot;:{&quot;menit&quot;:72.5,&quot;potongan&quot;:291,&quot;persen&quot;:{&quot;WIDE&quot;:20,&quot;TAMU&quot;:49,&quot;HOST&quot;:31},&quot;cek&quot;:[[2046,&quot;selaan tamu: bisa jadi&quot;],[4333,&quot;selaan tamu: tanggal 27&quot;]],&quot;xml&quot;:&quot;/x.xml&quot;,&quot;sequence&quot;:&quot;PutBal - SUSUN v1&quot;},&quot;persen&quot;:100}\n&#x27;,
+ragu:&#x27;@@{&quot;tanya&quot;:{&quot;wide&quot;:0,&quot;kamera&quot;:[{&quot;id&quot;:0,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:true},{&quot;id&quot;:1,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false},{&quot;id&quot;:2,&quot;gambar&quot;:&quot;a.jpg&quot;,&quot;wide&quot;:false}],&quot;mic&quot;:[{&quot;id&quot;:0,&quot;suara&quot;:&quot;a.wav&quot;},{&quot;id&quot;:1,&quot;suara&quot;:&quot;a.wav&quot;}]}}\n&#x27;,
+salah:&#x27;@@{&quot;masalah&quot;:&quot;Aku nggak nemu rekaman mic per orang di folder ini. Masukkan file mic-nya (misalnya TRACK01.WAV dan TRACK02.WAV) ke folder yang sama dengan videonya, lalu coba lagi.&quot;}\n&#x27;};
+window.PANGGIL=[];var Buffer={alloc:function(n){return {t:&#x27;&#x27;,toString:function(){return this.t}}}},process={pid:1,kill:function(p,s){PANGGIL.push([&#x27;kill&#x27;,p,s])}};
+function require(n){return {fs:{existsSync:function(){return MODE!==&#x27;pasang&#x27;},writeFileSync:function(a,b){PANGGIL.push([&#x27;tulis&#x27;,a,b])},openSync:function(){return 1},closeSync:function(){},fstatSync:function(){return {size:(LOGS[MODE]||&#x27;&#x27;).length}},readSync:function(fd,b){b.t=LOGS[MODE]||&#x27;&#x27;;return b.t.length},readFileSync:function(){if(MODE===&#x27;siap&#x27;||MODE===&#x27;pasang&#x27;)throw 1;return JSON.stringify({pid:9,folder:&#x27;/Volumes/HARDISK/Podcast/Episode 8&#x27;,mulai:Date.now()-5e5,project:&#x27;/a.prproj&#x27;})}},
+path:{join:function(){return [].join.call(arguments,&#x27;/&#x27;)},basename:function(p){return p.split(&#x27;/&#x27;).pop()},dirname:function(p){return p}},os:{homedir:function(){return &#x27;/h&#x27;},tmpdir:function(){return &#x27;/t&#x27;}},child_process:{spawn:function(a,b){PANGGIL.push([&#x27;spawn&#x27;,a,b]);return {pid:9,unref:function(){},on:function(){}}}}}[n]}
+window.cep={fs:{showOpenDialogEx:function(){return {data:[&#x27;/Volumes/HARDISK/Episode 8&#x27;]}}}};
+&lt;/script&gt;&lt;script&gt;var SystemPath={EXTENSION:1};function CSInterface(){this.getSystemPath=function(){return &#x27;/ext&#x27;};this.evalScript=function(s,f){PANGGIL.push([&#x27;ps&#x27;,s]);f(/project/.test(s)?&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;/a.prproj&quot;}&#x27;:&#x27;{&quot;ok&quot;:true,&quot;data&quot;:&quot;PutBal&quot;}&#x27;)}}&lt;/script&gt;&lt;script&gt;(function () {
+  var fs = require(&#x27;fs&#x27;), path = require(&#x27;path&#x27;), os = require(&#x27;os&#x27;), cp = require(&#x27;child_process&#x27;), cs = new CSInterface();
+  var WIN = process.platform === &#x27;win32&#x27;, PASANG = WIN ? &#x27;PASANG.bat&#x27; : &#x27;PASANG.command&#x27;;
+  var DATA = WIN ? path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), &#x27;AppData/Local&#x27;), &#x27;DUMBPOD&#x27;) : path.join(os.homedir(), &#x27;Library/Application Support/DUMBPOD&#x27;);
+  var PY = path.join(DATA, WIN ? &#x27;venv/Scripts/pythonw.exe&#x27; : &#x27;venv/bin/python&#x27;), LOG = path.join(DATA, &#x27;catatan.txt&#x27;), ST = path.join(DATA, &#x27;panel.json&#x27;);
+  var MESIN = path.join(cs.getSystemPath(SystemPath.EXTENSION), &#x27;mesin/dumbpod.py&#x27;), $ = function (i) { return document.getElementById(i); };
+  var S = null, baca = 0, sisa = &#x27;&#x27;, jam = null, hasil = null;
+  function lihat(n) { [&#x27;siap&#x27;, &#x27;jalan&#x27;, &#x27;beres&#x27;, &#x27;ragu&#x27;, &#x27;salah&#x27;].forEach(function (x) { $(x).hidden = x !== n; }); }
+  function simpan() { try { fs.writeFileSync(ST, JSON.stringify(S)); } catch (e) {} }
+  function ps(fn, a) { return new Promise(function (ok) { cs.evalScript(&#x27;DUMBPOD.&#x27; + fn + &#x27;(&#x27; + (a || []).map(function (x) { return JSON.stringify(x).replace(/[\u007f-\uffff]/g, function (c) { return &#x27;\\u&#x27; + (&#x27;0000&#x27; + c.charCodeAt(0).toString(16)).slice(-4); }); }).join(&#x27;,&#x27;) + &#x27;)&#x27;, function (r) { try { ok(JSON.parse(r)); } catch (e) { ok({ ok: false, data: &#x27;Premiere tidak menjawab. Coba sekali lagi.&#x27; }); } }); }); }
+  function hidup(p) { try { process.kill(p, 0); return true; } catch (e) { return false; } }
+  function salah(t, j) { berhentiPantau(); $(&#x27;sj&#x27;).textContent = j || &#x27;Belum bisa disusun&#x27;; $(&#x27;st&#x27;).textContent = t; lihat(&#x27;salah&#x27;); if (S) { S.pid = 0; simpan(); } }
+  function kurang() {
+    var P = [[PY, &#x27;mesin&#x27;], [path.join(DATA, &#x27;model/whisper&#x27;, WIN ? &#x27;model.bin&#x27; : &#x27;weights.safetensors&#x27;), &#x27;telinga (transkrip)&#x27;], [path.join(DATA, &#x27;model/ast/model.safetensors&#x27;), &#x27;pendeteksi ketawa&#x27;], [path.join(DATA, &#x27;model/face_landmarker.task&#x27;), &#x27;pengenal wajah&#x27;]];
+    return P.filter(function (x) { return !fs.existsSync(x[0]); }).map(function (x) { return x[1]; });
+  }
+  function mulai(folder, jawab) {
+    var k = kurang(); if (k.length) return salah(&#x27;Yang belum ada: &#x27; + k.join(&#x27;, &#x27;) + &#x27;. Buka file &#x27; + PASANG + &#x27; dulu, cukup sekali.&#x27;, &#x27;DUMBPOD belum selesai dipasang&#x27;);
+    var a = [&#x27;-u&#x27;, MESIN, folder, &#x27;--gaya&#x27;, document.querySelector(&#x27;[name=gaya]:checked&#x27;).value];
+    if (jawab) { var f = path.join(DATA, &#x27;jawab.json&#x27;); fs.writeFileSync(f, JSON.stringify(jawab)); a.push(&#x27;--jawab&#x27;, f); }
+    ps(&#x27;project&#x27;).then(function (r) {
+      var fd = fs.openSync(LOG, &#x27;w&#x27;), env = {}, p;
+      if (WIN) { Object.keys(process.env).forEach(function (k) { if (!/^PYTHON/i.test(k)) env[k] = process.env[k]; }); env.PYTHONUTF8 = &#x27;1&#x27;; p = cp.spawn(PY, a.concat(&#x27;--catatan&#x27;, LOG), { detached: true, stdio: &#x27;ignore&#x27;, windowsHide: true, env: env }); }      // pythonw = tanpa jendela hitam, catatan ditulis mesinnya sendiri
+      else p = cp.spawn(PY, a, { detached: true, stdio: [&#x27;ignore&#x27;, fd, fd], env: { HOME: os.homedir(), PATH: &#x27;/usr/bin:/bin:/usr/sbin:/sbin&#x27;, LANG: &#x27;en_US.UTF-8&#x27;, TMPDIR: os.tmpdir() } });
+      p.on(&#x27;error&#x27;, function (e) { salah(&#x27;Mesinnya nggak bisa dijalankan. Buka &#x27; + PASANG + &#x27; sekali lagi. (&#x27; + e.message + &#x27;)&#x27;); });
+      fs.closeSync(fd); p.unref(); S = { pid: p.pid, folder: folder, mulai: Date.now(), project: r.ok ? r.data : &#x27;&#x27;, masuk: false }; simpan(); pantau();
+    });
+  }
+  function berhentiPantau() { clearInterval(jam); jam = null; }
+  function pantau() { berhentiPantau(); baca = 0; sisa = &#x27;&#x27;; hasil = null; $(&#x27;lk&#x27;).textContent = &#x27;Mulai…&#x27;; $(&#x27;isi&#x27;).style.width = &#x27;0&#x27;; $(&#x27;ket&#x27;).textContent = &#x27;&#x27;; $(&#x27;folder&#x27;).textContent = path.basename(S.folder); lihat(&#x27;jalan&#x27;); jam = setInterval(tik, 700); tik(); }
+  function url(p) { return encodeURI((WIN ? &#x27;file:///&#x27; : &#x27;file://&#x27;) + p.replace(/\\/g, &#x27;/&#x27;)).replace(/#/g, &#x27;%23&#x27;); }
+  function menit(ms) { var m = Math.max(1, Math.round(ms / 60000)); return m + &#x27; menit&#x27;; }
+  function tik() {
+    var mati = !hidup(S.pid), b; try { var fd = fs.openSync(LOG, &#x27;r&#x27;), n = fs.fstatSync(fd).size - baca; b = Buffer.alloc(Math.max(0, n)); if (n &gt; 0) baca += fs.readSync(fd, b, 0, n, baca); fs.closeSync(fd); } catch (e) { b = Buffer.alloc(0); }
+    var L = (sisa + b.toString(&#x27;utf8&#x27;)).split(&#x27;\n&#x27;), akhir = null; sisa = L.pop();
+    L.forEach(function (l) { if (l.slice(0, 2) !== &#x27;@@&#x27;) return; var j; try { j = JSON.parse(l.slice(2)); } catch (e) { return; }
+      if (j.langkah) { $(&#x27;lk&#x27;).textContent = j.teks; $(&#x27;isi&#x27;).style.width = j.persen + &#x27;%&#x27;; var t = Date.now() - S.mulai; $(&#x27;ket&#x27;).textContent = j.persen + &#x27;%, sudah &#x27; + menit(t) + (j.persen &gt; 14 ? &#x27;, kira-kira &#x27; + menit(t * (100 - j.persen) / j.persen) + &#x27; lagi&#x27; : &#x27;&#x27;); }
+      if (j.selesai || j.masalah || j.tanya) akhir = j; });
+    if (akhir) { berhentiPantau(); if (akhir.masalah) return salah(akhir.masalah); if (akhir.tanya) return ragu(akhir.tanya); return beres(akhir.selesai); }
+    if (mati) salah(&#x27;Prosesnya berhenti sebelum selesai. Klik Coba lagi, nanti lanjut dari langkah terakhir.&#x27;);
+  }
+  function tc(s) { var m = Math.floor(s / 60), d = Math.floor(s % 60); return m + &#x27;:&#x27; + (d &lt; 10 ? &#x27;0&#x27; : &#x27;&#x27;) + d; }
+  function beres(r) {
+    hasil = r; S.pid = 0; simpan();
+    $(&#x27;ring&#x27;).textContent = String(r.menit).replace(&#x27;.&#x27;, &#x27;,&#x27;) + &#x27; menit, &#x27; + r.potongan + &#x27; potongan. Wide &#x27; + (r.persen.WIDE || 0) + &#x27;% dari video.&#x27;;
+    $(&#x27;cekt&#x27;).textContent = r.cek.length ? &#x27;Tonton dulu bagian ini (ada marker CEK di timeline):&#x27; : &#x27;Tetap tonton sekali sebelum upload.&#x27;;
+    var u = $(&#x27;cek&#x27;); u.textContent = &#x27;&#x27;; r.cek.forEach(function (c) { var li = document.createElement(&#x27;li&#x27;), b = document.createElement(&#x27;b&#x27;); b.textContent = tc(c[0]); li.appendChild(b); li.appendChild(document.createTextNode(c[1])); u.appendChild(li); });
+    lihat(&#x27;beres&#x27;); tombol(S.masuk);
+    if (!S.masuk) ps(&#x27;project&#x27;).then(function (p) { if (p.ok &amp;&amp; p.data &amp;&amp; p.data === S.project) masukkan(); });      // project masih sama -&gt; langsung masuk timeline
+  }
+  function tombol(sudah) { $(&#x27;masuk&#x27;).textContent = sudah ? &#x27;Masukkan sekali lagi&#x27; : &#x27;Masukkan ke timeline&#x27;; $(&#x27;masuk&#x27;).className = sudah ? &#x27;biasa&#x27; : &#x27;utama&#x27;; }
+  function masukkan() {
+    $(&#x27;masuk&#x27;).disabled = true; $(&#x27;masuk&#x27;).textContent = &#x27;Sedang dimasukkan…&#x27;;
+    return ps(&#x27;masukkan&#x27;, [hasil.xml, hasil.sequence]).then(function (r) { $(&#x27;masuk&#x27;).disabled = false; S.masuk = S.masuk || r.ok; simpan(); tombol(S.masuk); if (!r.ok) $(&#x27;cekt&#x27;).textContent = r.data; });
+  }
+  function ragu(T) {
+    var q = $(&#x27;tq&#x27;), pilih = {}; q.textContent = &#x27;&#x27;; S.pid = 0; simpan(); $(&#x27;lanjut&#x27;).disabled = true;
+    T.mic.forEach(function (m, n) {
+      var d = document.createElement(&#x27;div&#x27;), a = document.createElement(&#x27;audio&#x27;), g = document.createElement(&#x27;div&#x27;); d.className = &#x27;orang&#x27;; g.className = &#x27;gb&#x27;; a.controls = true; a.style.width = &#x27;100%&#x27;; a.src = url(m.suara); a.setAttribute(&#x27;aria-label&#x27;, &#x27;Suara &#x27; + (n + 1));
+      T.kamera.filter(function (k) { return !k.wide; }).forEach(function (k) { var b = document.createElement(&#x27;button&#x27;), i = document.createElement(&#x27;img&#x27;); i.src = url(k.gambar) + &#x27;?&#x27; + Date.now(); i.alt = &#x27;Kamera &#x27; + (k.id + 1); b.setAttribute(&#x27;aria-pressed&#x27;, &#x27;false&#x27;); b.appendChild(i);
+        b.onclick = function () { pilih[m.id] = k.id; [].forEach.call(g.children, function (x) { x.setAttribute(&#x27;aria-pressed&#x27;, String(x === b)); }); $(&#x27;lanjut&#x27;).disabled = Object.keys(pilih).length &lt; T.mic.length; }; g.appendChild(b); });
+      d.appendChild(a); d.appendChild(g); q.appendChild(d);
+    });
+    $(&#x27;lanjut&#x27;).onclick = function () { var P = {}; Object.keys(pilih).forEach(function (m) { (P[pilih[m]] = P[pilih[m]] || []).push(Number(m)); }); mulai(S.folder, { wide: T.wide, punya: P, yakin: 1 }); };
+    lihat(&#x27;ragu&#x27;);
+  }
+  // jendela mulai dari: folder terakhir -&gt; folder project Premiere -&gt; hardisk luar -&gt; rumah (jangan kosong: Premiere melemparnya ke Documents)
+  function awalFolder(proj) {
+    proj = (proj || &#x27;&#x27;).replace(/^\\\\\?\\/, &#x27;&#x27;);      // Premiere Windows: \\?\C:\...
+    var L = [S &amp;&amp; S.folder ? path.dirname(S.folder) : &#x27;&#x27;, proj ? path.dirname(proj) : &#x27;&#x27;];
+    if (!WIN) try { if (fs.readdirSync(&#x27;/Volumes&#x27;).some(function (v) { return v[0] !== &#x27;.&#x27; &amp;&amp; !fs.lstatSync(&#x27;/Volumes/&#x27; + v).isSymbolicLink(); })) L.push(&#x27;/Volumes&#x27;); } catch (e) {}
+    return L.concat(os.homedir()).filter(function (p) { return p &amp;&amp; fs.existsSync(p); })[0];
+  }
+  function pilihFolder() {
+    ps(&#x27;project&#x27;).then(function (p) {
+      var r = window.cep.fs.showOpenDialogEx(false, true, &#x27;Pilih folder podcast&#x27;, awalFolder(p.ok ? p.data : &#x27;&#x27;)), f = r &amp;&amp; r.data &amp;&amp; r.data[0]; if (!f) return;
+      if (/^file:/.test(f)) f = decodeURIComponent(f.replace(WIN ? /^file:\/\/(localhost)?\// : /^file:\/\/(localhost)?/, &#x27;&#x27;)); else if (!fs.existsSync(f)) { try { f = decodeURIComponent(f); } catch (e) {} }
+      mulai(f);
+    });
+  }
+  $(&#x27;taruh&#x27;).onclick = pilihFolder; $(&#x27;ganti&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;lagi&#x27;).onclick = function () { lihat(&#x27;siap&#x27;); }; $(&#x27;masuk&#x27;).onclick = masukkan;
+  $(&#x27;ulang&#x27;).onclick = function () { if (S &amp;&amp; S.folder) mulai(S.folder); else lihat(&#x27;siap&#x27;); }; $(&#x27;log&#x27;).onclick = function () { if (WIN) cp.spawn(&#x27;notepad.exe&#x27;, [LOG]); else cp.spawn(&#x27;/usr/bin/open&#x27;, [&#x27;-a&#x27;, &#x27;TextEdit&#x27;, LOG]); };
+  $(&#x27;stop&#x27;).onclick = function () { berhentiPantau(); try { if (WIN) cp.spawnSync(&#x27;taskkill&#x27;, [&#x27;/PID&#x27;, String(S.pid), &#x27;/T&#x27;, &#x27;/F&#x27;], { windowsHide: true }); else process.kill(-S.pid, &#x27;SIGTERM&#x27;); } catch (e) {} S.pid = 0; simpan(); lihat(&#x27;siap&#x27;); };
+  document.body.addEventListener(&#x27;dragover&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;masuk&#x27;; }); document.body.addEventListener(&#x27;dragleave&#x27;, function () { $(&#x27;taruh&#x27;).className = &#x27;&#x27;; });
+  document.body.addEventListener(&#x27;drop&#x27;, function (e) { e.preventDefault(); $(&#x27;taruh&#x27;).className = &#x27;&#x27;; var f = e.dataTransfer.files[0]; if ($(&#x27;siap&#x27;).hidden || !f) return; if (f.path &amp;&amp; fs.existsSync(f.path) &amp;&amp; fs.statSync(f.path).isDirectory()) mulai(f.path); });
+  function arti() { [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { r.parentNode.className = r.checked ? &#x27;pilih&#x27; : &#x27;&#x27;; }); $(&#x27;artigaya&#x27;).textContent = document.querySelector(&#x27;[name=gaya]:checked&#x27;).getAttribute(&#x27;data-arti&#x27;); }
+  [].forEach.call(document.querySelectorAll(&#x27;[name=gaya]&#x27;), function (r) { if (r.value === ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).getItem(&#x27;gaya&#x27;)) r.checked = true; r.onchange = function () { ({getItem:function(){return &#x27;asli&#x27;},setItem:function(){}}).setItem(&#x27;gaya&#x27;, r.value); arti(); }; }); arti();
+  try { S = JSON.parse(fs.readFileSync(ST, &#x27;utf8&#x27;)); } catch (e) {}
+  if (S &amp;&amp; S.pid) pantau();           // panel ditutup di tengah jalan: sambung lagi
+})();
+&lt;/script&gt;&lt;script&gt;document.getElementById(&#x27;taruh&#x27;).click()&lt;/script&gt;&lt;/html&gt;
+"></iframe>
