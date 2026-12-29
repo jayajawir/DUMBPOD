@@ -6,6 +6,16 @@ gagal(){ echo; echo "BELUM BERHASIL: $1"; echo "Foto layar ini dan kirim ke Mas 
 trap 'gagal "berhenti di tengah jalan (baris $LINENO)"' ERR
 echo "Memasang DUMBPOD"; echo
 [[ "$(uname -m)" == arm64 ]] || gagal "DUMBPOD butuh Mac dengan chip Apple (M1 ke atas)."
+# macOS bisa menolak Terminal membaca Downloads/Desktop/Documents. File ini sendiri tetap terbuka karena diklik langsung.
+if ! head -c 1 "$SINI/bekal/model/face_landmarker.task" >/dev/null 2>&1 || ! ls "$SINI/mesin" "$SINI/extension" >/dev/null 2>&1; then
+  echo "BELUM BERHASIL: isi folder DUMBPOD tidak bisa dibaca."
+  echo "Biasanya karena macOS belum mengizinkan Terminal membuka folder tempat DUMBPOD disimpan."; echo
+  echo "Caranya:"
+  echo "1. Di Finder tekan Cmd+Shift+H (folder rumah), lalu pindahkan folder DUMBPOD ke situ."
+  echo "2. Buka PASANG.command dari folder yang baru."; echo
+  echo "Kalau masih gagal, unduh ulang DUMBPOD, atau foto layar ini dan kirim ke Mas Jaya."
+  exit 1
+fi
 mkdir -p "$DATA/bin" "$DATA/model/whisper" "$DATA/model/ast"
 (( $(df -g "$DATA" | awk 'NR==2{print $4}') >= 8 )) || gagal "Ruang kosong Mac kurang. Sediakan minimal 8 GB."
 [[ -f "$DATA/model/face_landmarker.task" ]] || cp "$SINI/bekal/model/face_landmarker.task" "$DATA/model/"
