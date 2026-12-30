@@ -42,6 +42,7 @@ if __name__=='__main__':
     j=os.path.join(os.path.dirname(T),'jawab.json'); simpan(j,dict(wide=ix('WIDE'),punya={str(ix('HOST')):[0],str(ix('TAMU')):[1]},yakin=1))      # video polos tidak punya wajah, jadi peran kamera diberi tahu
     A=jalan('calm',j); B=jalan('rame',j); assert A['xml']!=B['xml'] and os.path.exists(A['xml']) and os.path.exists(B['xml']),(A['xml'],B['xml'])
     q=ET.parse(A['xml']).getroot(); U=sorted({u.text for u in q.iter('pathurl')}); print('\n'.join(U)); assert len(U)==5 and all(os.path.exists(dari_url(u)) for u in U)
+    mentah=open(A['xml'],encoding='utf-8').read(); assert '%26' not in mentah and '%20&amp;%20kedua/' in mentah,'tanda & di pathurl harus &amp;'
     if WIN: assert all(re.match(r'file://localhost/[A-Za-z]%3a/',u) for u in U)
     K={o:0 for o in ('HOST','TAMU')}
     for c in q.find('sequence/media/video').iter('clipitem'):

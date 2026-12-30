@@ -2,7 +2,7 @@
 import uuid,os,urllib.parse,xml.etree.ElementTree as ET,numpy as np
 from xml.sax.saxutils import escape as esc
 from alat import *
-url=ke_url
+def url(p): return ke_url(p).replace('%26','&amp;').replace('%3C','&lt;').replace('%3E','&gt;')      # %26 di pathurl: Premiere menolak seluruh XML tanpa pesan; harus &amp;
 def rate(tb,nt): return f'<rate><timebase>{tb}</timebase><ntsc>{"TRUE" if nt else "FALSE"}</ntsc></rate>'
 def tc(r): return f'<timecode>{r}<string>00:00:00:00</string><frame>0</frame><displayformat>NDF</displayformat></timecode>'
 def lvl(v): return f'<filter><effect><name>Audio Levels</name><effectid>audiolevels</effectid><effectcategory>audiolevels</effectcategory><effecttype>audiolevels</effecttype><mediatype>audio</mediatype><pproBypass>false</pproBypass><parameter authoringApp="PremierePro"><parameterid>level</parameterid><name>Level</name><valuemin>0</valuemin><valuemax>3.98109</valuemax><value>{v}</value></parameter></effect></filter>'
